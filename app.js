@@ -14,7 +14,7 @@ const defaults = {
   deck: 'avengers', phase: 0, decks: [], rarities: {},
   collection: {...phaseOneCollection, ...phaseTwoCollection},
   phaseOneSnapshotApplied: true, phaseTwoSnapshotApplied: true,
-  wallet: blankCounts(),
+  wallet: blankCounts(), panels: {},
   settings: {mode: 'deck', goalCount: 13, goalRarity: 'uncommon', gold: 0, daily: 1175, free: 2, cost: 1000, uncommonTrack: 0, rareTrack: 0, rareCycle: 0, goldenTrack: 0, eligible: true}
 };
 const state = structuredClone(defaults);
@@ -48,14 +48,35 @@ const activeCards = () => parseList(activeList()).cards;
 const activePhaseOne = () => activeDeck().id === baseDeck.id && state.phase === 0;
 const phaseCards = starterLists.map(list => parseList(list).cards);
 const phaseAdditions = phaseCards.map((cards, index) => index ? addedCards(cards, phaseCards[index - 1]) : []);
+const phaseMembership = new Map();
+phaseCards.forEach((cards, index) => {
+  for (const card of cards) {
+    if (!phaseMembership.has(card.key)) phaseMembership.set(card.key, []);
+    phaseMembership.get(card.key).push(index + 1);
+  }
+});
 let selectedPriority = '';
 const expandedPriorityGroups = new Set();
 const priorityGroupLimit = 7;
-function activeCollection() {
-  if (activeDeck().id !== baseDeck.id) return state.collection;
-  const assumedNeeds = phaseAdditions[state.phase].map(card => [card.key, 0]);
+function phaseCollection(index) {
+  const assumedNeeds = phaseAdditions.slice(0, index + 1).flat().map(card => [card.key, 0]);
   return {...Object.fromEntries(assumedNeeds), ...state.collection};
 }
+function activeCollection() {
+  return activeDeck().id === baseDeck.id ? phaseCollection(state.phase) : state.collection;
+}
+
+function rememberPanel(panel) {
+  const key = panel.dataset.panel;
+  if (panel.open) panel.setAttribute('data-default-open', '');
+  if (Object.hasOwn(state.panels, key)) panel.open = state.panels[key];
+  panel.addEventListener('toggle', () => {
+    if (!panel.isConnected || state.panels[key] === panel.open) return;
+    state.panels[key] = panel.open;
+    save();
+  });
+}
+document.querySelectorAll('details[data-panel]').forEach(rememberPanel);
 
 function save() {
   try {
@@ -84,12 +105,32 @@ function button(label, classes, onClick) {
 }
 
 let toastTimer;
-function notify(message) {
+function notify(message, undo) {
   const toast = $('toast');
-  toast.textContent = message;
+  const action = $('toast-undo');
+  $('toast-message').textContent = message;
+  action.hidden = !undo;
+  action.onclick = undo || null;
   toast.classList.add('is-visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toast.classList.remove('is-visible'); }, 3200);
+  if (!undo) toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
+}
+
+function markOwned(card, focusNext) {
+  const previous = state.collection[card.key];
+  state.collection = {...state.collection, [card.key]: card.qty};
+  save();
+  refresh();
+  focusNext();
+  notify(card.name + ' marked owned', () => {
+    if (state.collection[card.key] !== card.qty) return notify('This card has changed since the last update.');
+    if (previous === undefined) delete state.collection[card.key];
+    else state.collection = {...state.collection, [card.key]: previous};
+    save();
+    refresh();
+    focusNext();
+    notify('Restored ' + card.name);
+  });
 }
 let submitDialog;
 function showDialog(title, nodes, action, handler) {
@@ -115,6 +156,10 @@ function field(labelText, input) {
 }
 
 const header = $('site-header');
+const narrowLayout = window.matchMedia('(max-width: 780px)');
+const mobileNav = window.matchMedia('(max-width: 685px)');
+const viewScroll = {};
+let currentView = '';
 let lastScrollTop = window.scrollY;
 let scrollStart = lastScrollTop;
 let scrollDirection = 0;
@@ -133,6 +178,8 @@ window.addEventListener('scroll', () => {
   requestAnimationFrame(() => {
     scrollFramePending = false;
     const current = Math.max(0, window.scrollY);
+    if (currentView && viewFromHash() === currentView) viewScroll[currentView] = current;
+    if (mobileNav.matches) return;
     if (current <= header.offsetHeight || header.contains(document.activeElement)) {
       revealHeader();
       return;
@@ -157,9 +204,19 @@ const views = {
   priority: ['Priority Tracker', 'Find your next Captain America craft. Missing cards used in all five phases come first.'],
   forecast: ['Plan your resources.', 'Enter your wildcards and gold to see what your target deck still needs.']
 };
-function renderView(moveFocus = false) {
+function viewFromHash() {
   const hash = window.location.hash.slice(1);
-  const view = Object.hasOwn(views, hash) ? hash : 'cards';
+  return Object.hasOwn(views, hash) ? hash : 'cards';
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (currentView && link && Object.hasOwn(views, link.hash.slice(1))) viewScroll[currentView] = window.scrollY;
+});
+function renderView(moveFocus = false) {
+  hideCardPeek();
+  const view = viewFromHash();
+  currentView = view;
   for (const key of Object.keys(views)) {
     $(key).hidden = key !== view;
     const link = $('nav-' + key);
@@ -171,15 +228,19 @@ function renderView(moveFocus = false) {
   $('hero-description').textContent = description;
   if (view === 'priority') renderPriority();
   if (moveFocus) {
-    $('hero-title').focus({preventScroll: true});
-    window.scrollTo(0, 0);
+    const scrollTop = window.location.hash === '#top' ? 0 : (viewScroll[view] || 0);
+    if (scrollTop === 0) $('hero-title').focus({preventScroll: true});
+    window.scrollTo(0, scrollTop);
     revealHeader();
   }
 }
 window.addEventListener('hashchange', () => renderView(true));
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  $('hero-title').focus();
+});
 
-function renderPriorityCard(entry, first) {
-  const feature = $('priority-feature');
+function cardArt(entry) {
   const preview = element('div', 'priority-art');
   const fallback = element('div', 'priority-art-fallback');
   const imageStatus = element('span', '', 'Loading card image…');
@@ -196,26 +257,111 @@ function renderPriorityCard(entry, first) {
   art.src = priorityCardImages[entry.key] || 'https://api.scryfall.com/cards/named?' + parameters;
   preview.append(fallback, art);
 
+  return preview;
+}
+
+let peekAnchor, peekTimer, leaveTimer;
+function hideCardPeek(anchor = peekAnchor) {
+  if (anchor !== peekAnchor) return;
+  clearTimeout(peekTimer);
+  clearTimeout(leaveTimer);
+  peekAnchor?.removeAttribute('aria-describedby');
+  peekAnchor = undefined;
+  $('card-peek').hidden = true;
+}
+function positionPeek() {
+  const peek = $('card-peek');
+  if (!peekAnchor || peek.hidden) return;
+  const box = peekAnchor.getBoundingClientRect();
+  if (box.bottom < 0 || box.top > window.innerHeight) return hideCardPeek();
+  const left = box.right + peek.offsetWidth + 12 < window.innerWidth
+    ? box.right + 8 : Math.max(8, box.left - peek.offsetWidth - 8);
+  peek.style.left = left + 'px';
+  peek.style.top = Math.max(8, Math.min(box.top, window.innerHeight - peek.offsetHeight - 8)) + 'px';
+}
+function phaseLabel(phases) {
+  if (!phases?.length) return '';
+  return phases.length === phaseCards.length ? 'All five phases'
+    : (phases.length === 1 ? 'Phase ' : 'Phases ') + phases.join(', ');
+}
+function addCardPeek(trigger, card) {
+  function schedule() {
+    if ($('card-sheet').open) return;
+    if (peekAnchor === trigger) { clearTimeout(leaveTimer); return; }
+    hideCardPeek();
+    peekAnchor = trigger;
+    peekTimer = setTimeout(() => {
+      if (!trigger.isConnected || peekAnchor !== trigger) return;
+      const peek = $('card-peek');
+      const rarity = cardRarity(card, state.rarities);
+      peek.replaceChildren(cardArt(card), element('strong', '', card.name),
+        element('span', 'muted small', [rarityNames[rarity], phaseLabel(card.phases || phaseMembership.get(card.key))].filter(Boolean).join(' · ')));
+      peek.querySelector('img')?.addEventListener('load', positionPeek, {once: true});
+      peek.hidden = false;
+      trigger.setAttribute('aria-describedby', 'card-peek');
+      positionPeek();
+    }, 350);
+  }
+  trigger.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') schedule(); });
+  trigger.addEventListener('pointerleave', () => {
+    if (peekAnchor !== trigger || document.activeElement === trigger) return;
+    leaveTimer = setTimeout(() => hideCardPeek(trigger), 180);
+  });
+  trigger.addEventListener('focus', schedule);
+  trigger.addEventListener('blur', () => hideCardPeek(trigger));
+}
+$('card-peek').addEventListener('pointerenter', () => clearTimeout(leaveTimer));
+$('card-peek').addEventListener('pointerleave', () => {
+  if (document.activeElement !== peekAnchor) hideCardPeek();
+});
+window.addEventListener('scroll', () => {
+  if (peekAnchor === document.activeElement) positionPeek();
+  else hideCardPeek();
+}, {passive: true});
+window.addEventListener('resize', positionPeek);
+document.addEventListener('keydown', event => { if (event.key === 'Escape') hideCardPeek(); });
+
+const sheet = $('card-sheet');
+$('close-sheet').addEventListener('click', () => sheet.close());
+function openCardSheet(card, collection = activeCollection()) {
+  hideCardPeek();
+  $('card-sheet-title').textContent = card.name;
+  const rarity = cardRarity(card, state.rarities);
+  const phase = phaseLabel(card.phases || phaseMembership.get(card.key));
+  const status = cardStatus(card, collection);
+  const tags = element('div', 'priority-tags');
+  const statusLabel = status === 'needed' ? plural(card.qty - collection[card.key], 'copy needed', 'copies needed')
+    : status === 'owned' ? 'Owned' : 'Unchecked';
+  tags.append(element('span', 'rarity ' + rarity, rarityNames[rarity]), element('span', '', statusLabel));
+  if (phase) tags.append(element('span', 'priority-phase-tag', phase));
+  const body = $('card-sheet-content');
+  body.replaceChildren(cardArt(card), tags);
+  if (card.reason) body.append(element('p', 'priority-reason', card.reason));
+  if (status === 'needed') body.append(button('Mark owned', 'button primary', () => {
+    sheet.close();
+    markOwned(card, () => focusCurrentCard(card.key));
+  }));
+  sheet.showModal();
+}
+
+function renderPriorityCard(entry, first) {
+  const feature = $('priority-feature');
+  const preview = cardArt(entry);
+
   const info = element('div', 'priority-feature-body');
   const label = first ? 'Next craft' : entry.shared ? 'Shared by all five phases' : 'Phase upgrade';
   const title = element('h2', '', entry.name);
   title.id = 'priority-card-name';
   const rarity = cardRarity(entry, state.rarities);
   const tags = element('div', 'priority-tags');
-  const phases = entry.shared ? 'All five phases' : (entry.phases.length === 1 ? 'Phase ' : 'Phases ') + entry.phases.join(', ');
+  const phases = phaseLabel(entry.phases);
   const cost = rarity === 'unknown' ? 'Set crafting rarity' : plural(entry.missing, rarity + ' wildcard');
   tags.append(element('span', 'rarity ' + rarity, cost), element('span', 'priority-phase-tag', phases));
   const reason = entry.reason || (entry.shared
     ? 'One craft fills this slot in every phase of the Captain America deck.'
     : 'First appears in Phase ' + entry.phases[0] + ' · ' + phaseNames[entry.phases[0] - 1] + '.');
   const actions = element('div', 'priority-actions');
-  const mark = button('Mark owned', 'button primary', () => {
-    state.collection = {...state.collection, [entry.key]: entry.qty};
-    save();
-    refresh();
-    $('priority-queue-title').focus({preventScroll: true});
-    notify(entry.name + ' marked owned');
-  });
+  const mark = button('Mark owned', 'button primary', () => markOwned(entry, () => focusCurrentCard(entry.key)));
   mark.setAttribute('aria-label', 'Mark ' + entry.name + ' owned');
   const edit = button('Edit', 'button secondary', () => editCard(entry, false, {[entry.key]: entry.owned}));
   actions.append(mark, edit);
@@ -229,47 +375,61 @@ function renderPriorityCard(entry, first) {
 
 function renderPriority() {
   if ($('priority').hidden) return;
-  const queue = buildPriorityQueue(phaseCards, phaseAdditions, state.collection, craftingGuidance);
+  hideCardPeek();
+  const scope = $('priority-scope').value;
+  const affordable = $('priority-affordable').checked;
+  const queue = buildPriorityQueue(phaseCards, phaseAdditions, state.collection, craftingGuidance).filter(entry => {
+    if (scope === 'shared' && !entry.shared) return false;
+    if (scope === 'phase' && !entry.phases.includes(state.phase + 1)) return false;
+    if (!affordable) return true;
+    const rarity = cardRarity(entry, state.rarities);
+    return rarities.includes(rarity) && state.wallet[rarity] >= entry.missing;
+  });
   const selected = queue.find(entry => entry.key === selectedPriority) || queue[0];
   selectedPriority = selected?.key || '';
   $('priority-feature').hidden = !selected;
   $('priority-empty').hidden = !!selected;
-  $('priority-empty').textContent = 'Your tracked Captain America crafting queue is clear.';
+  $('priority-empty').textContent = affordable ? 'No cards in this view fit your current wildcard balances.'
+    : 'There are no tracked missing cards in this view.';
   $('priority-count').textContent = plural(queue.length, 'card to obtain', 'cards to obtain');
   const groups = $('priority-groups');
   groups.replaceChildren();
   if (!selected) return;
-  renderPriorityCard(selected, selected === queue[0]);
+  if (!narrowLayout.matches) renderPriorityCard(selected, selected === queue[0]);
   for (const [group, title, shared] of [
     ['shared', 'In every phase', true], ['upgrades', 'Other upgrades', false]
   ]) {
     const entries = queue.filter(entry => entry.shared === shared);
-    const section = element('section', 'priority-group');
-    const header = element('div', 'priority-group-header');
-    header.append(element('h3', '', title), element('span', 'muted small', plural(entries.length, 'card')));
-    section.append(header);
-    if (!entries.length) {
-      section.append(element('p', 'muted small', 'No missing cards in this group.'));
-    }
+    if (!entries.length) continue;
+    const section = element('details', 'priority-group disclosure');
+    section.dataset.panel = 'priority-' + group;
+    section.open = true;
+    rememberPanel(section);
+    const heading = element('summary', 'priority-group-header');
+    heading.append(element('span', '', title), element('span', 'summary-meta', plural(entries.length, 'needed card')));
+    section.append(heading);
     const list = element('div', 'priority-options');
     const expanded = expandedPriorityGroups.has(group);
     for (const entry of entries.slice(0, expanded ? entries.length : priorityGroupLimit)) {
       const choice = button('', 'priority-option', () => {
         selectedPriority = entry.key;
-        renderPriority();
-        const choice = $('priority-choice-' + queue.indexOf(entry));
-        if (window.matchMedia('(max-width: 780px)').matches) {
-          $('priority-card-name').tabIndex = -1;
-          $('priority-card-name').focus();
-          $('priority-feature').scrollIntoView({block: 'start'});
+        hideCardPeek();
+        if (narrowLayout.matches) {
+          const previousChoice = groups.querySelector('[aria-pressed=true]');
+          previousChoice?.setAttribute('aria-pressed', 'false');
+          choice.setAttribute('aria-pressed', 'true');
+          openCardSheet(entry, {[entry.key]: entry.owned});
         } else {
-          choice.focus({preventScroll: true});
+          renderPriority();
+          const target = focusCurrentCard(entry.key);
+          hideCardPeek(target);
         }
       });
       const rarity = cardRarity(entry, state.rarities);
       choice.append(element('span', 'priority-option-name', entry.name), element('span', 'rarity ' + rarity, rarityNames[rarity]));
-      choice.id = 'priority-choice-' + queue.indexOf(entry);
+      choice.dataset.cardKey = entry.key;
       choice.setAttribute('aria-pressed', String(entry.key === selectedPriority));
+      addCardPeek(choice, entry);
       list.append(choice);
     }
     section.append(list);
@@ -287,12 +447,58 @@ function renderPriority() {
     groups.append(section);
   }
 }
+const selectedPhaseOption = $('priority-scope').querySelector('[value=phase]');
+$('priority-scope').addEventListener('change', renderPriority);
+$('priority-affordable').addEventListener('change', renderPriority);
+narrowLayout.addEventListener('change', renderPriority);
+
+function focusCurrentCard(key, displayIndex = 0) {
+  const scope = $('priority').hidden ? $('card-rows') : $('priority-groups');
+  const visible = [...scope.querySelectorAll('[data-card-key]')].filter(node => node.getClientRects().length > 0);
+  const target = visible.find(node => node.dataset.cardKey === key)
+    || visible[Math.min(displayIndex, visible.length - 1)]
+    || (scope === $('card-rows') ? $('search') : $('priority-queue-title'));
+  target.focus({preventScroll: true});
+  return target;
+}
+
+function selectPhase(index) {
+  state.phase = index;
+  resetFilters();
+  save();
+  refresh();
+}
+function renderPhaseOverview() {
+  $('phase-overview').hidden = activeDeck().id !== baseDeck.id;
+  if ($('phase-overview').hidden) return;
+  const choices = phaseCards.map((cards, index) => {
+    const counts = tally(cards, phaseCollection(index), state.rarities);
+    const deficits = shortfalls(counts.required, state.wallet);
+    const remaining = rarities.filter(rarity => deficits[rarity]).map(rarity => deficits[rarity] + ' ' + rarity);
+    const node = button('', 'phase-choice', () => {
+      selectPhase(index);
+      const heading = document.querySelector('.collection-head h2');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: 'start'});
+    });
+    node.setAttribute('aria-pressed', String(index === state.phase));
+    node.append(element('span', 'phase-index', 'Phase ' + (index + 1)),
+      element('strong', '', phaseNames[index]),
+      element('span', 'muted small', counts.owned + '/' + counts.total + ' owned · ' + counts.needed + ' missing'),
+      element('span', 'phase-shortfall', remaining.length ? 'Short: ' + remaining.join(' · ')
+        : counts.unchecked || counts.unassigned ? 'Review cards' : 'Wildcards covered'));
+    return node;
+  });
+  $('phase-grid').replaceChildren(...choices);
+}
 
 function renderDeck() {
   $('deck').replaceChildren(...[baseDeck, ...state.decks].map(deck => option(deck.id, deck.name)));
   $('deck').value = activeDeck().id;
   $('phase-field').hidden = activeDeck().id !== baseDeck.id;
   $('phase').value = String(state.phase);
+  selectedPhaseOption.textContent = 'Selected phase · ' + (state.phase + 1);
   $('deck-description').textContent = activeDeck().id === baseDeck.id ? 'Captain America upgrade plan · Brawl' : 'Imported Arena deck list';
   $('resource-deck').textContent = activeDeck().name;
   $('resource-phase').textContent = activeDeck().id === baseDeck.id ? phaseNames[state.phase] : '';
@@ -307,6 +513,7 @@ function resetFilters() {
 }
 function refresh() {
   renderDeck();
+  renderPhaseOverview();
   renderCards();
   renderResources();
   renderPriority();
@@ -317,12 +524,7 @@ $('deck').addEventListener('change', event => {
   save();
   refresh();
 });
-$('phase').addEventListener('change', event => {
-  state.phase = Number(event.target.value);
-  resetFilters();
-  save();
-  refresh();
-});
+$('phase').addEventListener('change', event => selectPhase(Number(event.target.value)));
 
 function editCard(card, focusRarity = false, collection = activeCollection()) {
   const status = element('select');
@@ -361,15 +563,14 @@ function editCard(card, focusRarity = false, collection = activeCollection()) {
     state.collection = {...state.collection, [card.key]: quantity};
     state.rarities = {...state.rarities, [card.key]: rarity.value};
     save();
-    renderCards();
-    renderResources();
-    renderPriority();
+    refresh();
     notify('Card updated');
   });
   (focusRarity ? rarity : status).focus();
 }
 
 function renderCards() {
+  hideCardPeek();
   const cards = activeCards();
   const collection = activeCollection();
   const counts = tally(cards, collection, state.rarities);
@@ -386,7 +587,6 @@ function renderCards() {
   }
   const percentage = counts.total ? Math.floor(counts.owned * 100 / counts.total) : 0;
   $('progress-count').textContent = number.format(counts.owned) + ' / ' + plural(counts.total, 'card') + ' owned';
-  $('progress-percent').textContent = percentage + '%';
   $('progress').value = percentage;
   $('progress').title = 'Basic lands count as owned.';
   $('progress-meta').textContent = plural(counts.needed, 'copy needed', 'copies needed') + ' · ' + number.format(counts.unchecked) + ' unchecked';
@@ -413,11 +613,17 @@ function renderCards() {
   }
   page = Math.min(page, Math.ceil(visible.length / pageSize) - 1);
   const first = page * pageSize;
-  for (const card of visible.slice(first, first + pageSize)) {
+  const newCards = new Set(avengers ? phaseAdditions[state.phase].map(card => card.key) : []);
+  visible.slice(first, first + pageSize).forEach((card, index) => {
     const rarity = cardRarity(card, state.rarities);
     const status = cardStatus(card, collection);
     const row = element('div', 'row');
-    const title = element('span', 'card-name', card.name);
+    const name = button(card.name, 'card-preview-trigger', () => openCardSheet(card, collection));
+    name.dataset.cardKey = card.key;
+    addCardPeek(name, card);
+    const title = element('div', 'card-name');
+    title.append(name);
+    if (newCards.has(card.key)) title.append(element('span', 'phase-new', 'New this phase'));
     const meta = [card.commander ? 'Commander' : '', card.printing, card.qty > 1 ? '×' + card.qty : ''].filter(Boolean);
     if (meta.length) title.append(element('small', 'card-detail', meta.join(' · ')));
     const owned = status === 'owned' ? '✓ Owned' : status === 'needed' ? plural(card.qty - collection[card.key], 'needed', 'needed') : 'Unchecked';
@@ -428,9 +634,16 @@ function renderCards() {
       rarityControl.setAttribute('aria-label', card.name + ' crafting rarity, ' + rarityLabel);
       statusControl.setAttribute('aria-label', card.name + ' collection status, ' + owned.replace('✓ ', ''));
     }
-    row.append(title, rarityControl, statusControl);
+    const actions = element('div', 'card-actions');
+    actions.append(statusControl);
+    if (status === 'needed') {
+      const mark = button('Mark owned', 'button secondary quick-owned', () => markOwned(card, () => focusCurrentCard(card.key, index)));
+      mark.setAttribute('aria-label', 'Mark ' + card.name + ' owned');
+      actions.append(mark);
+    }
+    row.append(title, rarityControl, actions);
     rows.append(row);
-  }
+  });
   const controls = element('div');
   const back = button('Previous', 'button secondary', () => { page--; renderCards(); $('pagination').querySelector('button:last-child').focus(); });
   const next = button('Next', 'button secondary', () => { page++; renderCards(); $('pagination').querySelector('button:first-child').focus(); });
@@ -498,8 +711,7 @@ function updateCollection(initialMode) {
     state.collection = collection;
     if (initialMode === 'needed') resetFilters();
     save();
-    renderCards();
-    renderResources();
+    refresh();
     notify(plural(matches.length, 'card updated', 'cards updated') + (matches.length < parsed.cards.length ? ' · ' + plural(parsed.cards.length - matches.length, 'line skipped', 'lines skipped') : ''));
   });
 }
@@ -519,58 +731,85 @@ $('copy-list').addEventListener('click', async () => {
   }
 });
 
+const walletRows = new Map();
 for (const rarity of rarities) {
   const input = element('input');
   input.type = 'number';
   input.min = '0';
   input.max = '9999';
-  input.value = state.wallet[rarity];
   input.inputMode = 'numeric';
+  input.setAttribute('aria-label', rarityNames[rarity] + ' wildcards in wallet');
   input.addEventListener('input', () => {
     state.wallet[rarity] = integer(input.value, 9999);
     save();
     renderResources();
+    renderPhaseOverview();
   });
   input.addEventListener('change', () => { input.value = state.wallet[rarity]; });
-  const label = element('label', 'wallet-cell ' + rarity);
-  label.append(rarityNames[rarity], input);
-  $('wallet-grid').append(label);
+  const row = element('tr');
+  const heading = element('th', rarity, rarityNames[rarity]);
+  heading.scope = 'row';
+  const required = element('td');
+  const balance = element('td');
+  balance.append(input);
+  const needed = element('td');
+  row.append(heading, required, balance, needed);
+  $('requirements-rows').append(row);
+  walletRows.set(rarity, {input, required, needed});
 }
+
+const forecastPresets = {quest: 625, wins: 1175};
 const settingFields = {
   'forecast-mode': 'mode', 'goal-count': 'goalCount', 'goal-rarity': 'goalRarity', gold: 'gold', daily: 'daily', free: 'free', cost: 'cost',
   'uncommon-track': 'uncommonTrack', 'rare-track': 'rareTrack', 'rare-cycle': 'rareCycle', 'golden-track': 'goldenTrack', eligible: 'eligible'
 };
+function syncResourceInputs() {
+  for (const [rarity, {input}] of walletRows) input.value = state.wallet[rarity];
+  for (const [id, key] of Object.entries(settingFields)) {
+    const input = $(id);
+    if (input.type === 'checkbox') input.checked = state.settings[key];
+    else input.value = state.settings[key];
+  }
+  const routine = state.settings.routine || Object.keys(forecastPresets).find(key => forecastPresets[key] === state.settings.daily) || 'custom';
+  $('forecast-preset').value = routine;
+  if (routine === 'custom') state.settings.customDaily = state.settings.daily;
+}
+syncResourceInputs();
 for (const [id, key] of Object.entries(settingFields)) {
   const input = $(id);
-  if (input.type === 'checkbox') input.checked = state.settings[key];
-  else input.value = state.settings[key];
   const update = () => {
     if (input.type === 'checkbox') state.settings[key] = input.checked;
     else if (input.type === 'number') state.settings[key] = integer(input.value, input.max ? Number(input.max) : undefined, Number(input.min));
     else state.settings[key] = input.value;
+    if (id === 'daily') {
+      state.settings.routine = 'custom';
+      state.settings.customDaily = state.settings.daily;
+      $('forecast-preset').value = 'custom';
+    }
     save();
     renderResources();
   };
   input.addEventListener('input', update);
   if (input.type === 'number') input.addEventListener('change', () => { input.value = state.settings[key]; });
 }
+$('forecast-preset').addEventListener('change', event => {
+  const routine = event.target.value;
+  state.settings.routine = routine;
+  state.settings.daily = forecastPresets[routine] ?? state.settings.customDaily ?? state.settings.daily;
+  $('daily').value = state.settings.daily;
+  save();
+  renderResources();
+});
 
 function renderResources() {
   const counts = tally(activeCards(), activeCollection(), state.rarities);
   const walletDeficits = shortfalls(counts.required, state.wallet);
-  const rows = rarities.map(rarity => {
-    const row = element('tr');
-    const heading = element('th', rarity, rarityNames[rarity]);
-    heading.scope = 'row';
-    row.append(
-      heading,
-      element('td', '', number.format(counts.required[rarity])),
-      element('td', '', number.format(state.wallet[rarity])),
-      element('td', walletDeficits[rarity] ? 'deficit' : '', number.format(walletDeficits[rarity]))
-    );
-    return row;
-  });
-  $('requirements-rows').replaceChildren(...rows);
+  for (const [rarity, {required, needed}] of walletRows) {
+    const gap = walletDeficits[rarity];
+    required.textContent = number.format(counts.required[rarity]);
+    needed.classList.toggle('deficit', gap > 0);
+    needed.textContent = gap ? number.format(gap) + ' short' : counts.required[rarity] ? 'Covered' : '0';
+  }
   const notes = [
     counts.unchecked ? plural(counts.unchecked, 'unchecked copy', 'unchecked copies') : '',
     counts.unassigned ? plural(counts.unassigned, 'needed copy without a rarity', 'needed copies without a rarity') : ''
@@ -599,5 +838,101 @@ function renderResources() {
     $('estimate-gold').textContent = remaining ? plural(result.paid * settings.cost, 'gold', 'gold') + ' in pack purchases' : '';
   }
 }
+const backupVersion = 1;
+$('export-progress').addEventListener('click', () => {
+  const backup = JSON.stringify({format: 'mana-ledger', version: backupVersion, progress: state}, null, 2);
+  const url = URL.createObjectURL(new Blob([backup], {type: 'application/json'}));
+  const download = element('a');
+  download.href = url;
+  download.download = 'mana-ledger-progress.json';
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notify('Progress backup downloaded');
+});
+
+function validateProgress(backup) {
+  const data = backup?.progress;
+  if (backup?.format !== 'mana-ledger' || backup.version !== backupVersion || !data) throw new Error();
+  function map(record, valid) {
+    if (!record || typeof record !== 'object' || Array.isArray(record)) throw new Error();
+    const entries = Object.entries(record);
+    if (!entries.every(([key, value]) => key && valid(key, value))) throw new Error();
+    return Object.fromEntries(entries);
+  }
+  const validInteger = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+  if (!Array.isArray(data.decks) || !validInteger(data.phase, 0, phaseCards.length - 1)) throw new Error();
+  const deckIds = new Set([baseDeck.id]);
+  const decks = data.decks.map(deck => {
+    if (!deck || typeof deck.id !== 'string' || !deck.id || deckIds.has(deck.id) ||
+        typeof deck.name !== 'string' || !deck.name.trim() || !Array.isArray(deck.lists) ||
+        deck.lists.length !== 1 || typeof deck.lists[0] !== 'string' || deck.lists[0].length > 40000) throw new Error();
+    const parsed = parseList(deck.lists[0]);
+    if (!parsed.cards.length || parsed.invalid.length) throw new Error();
+    deckIds.add(deck.id);
+    return {id: deck.id, name: deck.name, lists: deck.lists};
+  });
+  if (!deckIds.has(data.deck)) throw new Error();
+  const collection = map(data.collection, (_, value) => value === null || validInteger(value, 0, 999));
+  const rarityOverrides = map(data.rarities, (_, value) => value === 'unknown' || rarities.includes(value));
+  const wallet = {...blankCounts(), ...map(data.wallet, (key, value) => rarities.includes(key) && validInteger(value, 0, 9999))};
+  const settings = {...defaults.settings};
+  if (!data.settings) throw new Error();
+  for (const [id, key] of Object.entries(settingFields)) {
+    const value = data.settings[key];
+    const input = $(id);
+    const valid = input.type === 'number'
+      ? validInteger(value, Number(input.min), input.max ? Number(input.max) : 99999999)
+      : input.type === 'checkbox' ? typeof value === 'boolean' : [...input.options].some(opt => opt.value === value);
+    if (!valid) throw new Error();
+    settings[key] = value;
+  }
+  if (['custom', ...Object.keys(forecastPresets)].includes(data.settings.routine)) settings.routine = data.settings.routine;
+  if (validInteger(data.settings.customDaily, 0, 99999999)) settings.customDaily = data.settings.customDaily;
+  const panels = map(data.panels ?? {}, (_, value) => typeof value === 'boolean');
+  return {deck: data.deck, phase: data.phase, decks, collection, rarities: rarityOverrides, wallet, settings, panels,
+    phaseOneSnapshotApplied: true, phaseTwoSnapshotApplied: true};
+}
+
+$('import-progress').addEventListener('click', () => {
+  const input = element('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.required = true;
+  const feedback = element('p', 'muted small', '');
+  feedback.setAttribute('role', 'status');
+  let candidate;
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    candidate = undefined;
+    feedback.textContent = '';
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error();
+      const progress = validateProgress(JSON.parse(await file.text()));
+      if (input.files[0] !== file) return;
+      candidate = progress;
+      feedback.textContent = 'Backup ready. ' + plural(progress.decks.length, 'imported deck') + ' and '
+        + plural(Object.keys(progress.collection).length, 'collection entry', 'collection entries') + '.';
+    } catch {
+      if (input.files[0] === file) feedback.textContent = 'This file is not a valid Mana Ledger backup.';
+    }
+  });
+  const note = element('p', '', 'Restoring replaces the collection, decks, wildcard balances, and settings saved in this browser.');
+  showDialog('Restore progress', [note, field('Mana Ledger backup file', input), feedback], 'Replace progress', () => {
+    if (!candidate) return 'Choose a valid Mana Ledger progress backup.';
+    Object.assign(state, candidate);
+    document.querySelectorAll('details[data-panel]').forEach(panel => {
+      panel.open = state.panels[panel.dataset.panel] ?? panel.hasAttribute('data-default-open');
+    });
+    syncResourceInputs();
+    resetFilters();
+    save();
+    refresh();
+    notify('Progress restored');
+  });
+});
+
 refresh();
 renderView();

@@ -17,6 +17,7 @@
   <nav aria-label="Main navigation"><a href="#cards" id="nav-cards" aria-current="page">Target deck</a><a href="#priority" id="nav-priority">Priority Tracker</a><a href="#forecast" id="nav-forecast">Resources</a></nav>
   <button class="button primary" id="import-deck"><span aria-hidden="true">＋</span> Import deck</button>
 </div></header>
+<a class="skip-link" href="#hero-title">Skip to content</a>
 <main class="frame" id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy"><h1 id="hero-title" tabindex="-1">Choose your target deck.</h1>
@@ -30,19 +31,24 @@
         <a class="button primary" href="#forecast">View resources</a>
       </div>
     </div>
+    <details class="panel disclosure" id="phase-overview" data-panel="phases" open>
+      <summary>Compare upgrade phases</summary>
+      <div class="phase-grid" id="phase-grid"></div>
+    </details>
     <div class="panel deck-panel">
       <div class="collection-head"><div><h2>Deck cards</h2><p id="deck-description"></p></div><button class="button secondary" id="copy-list">Copy Arena list</button></div>
-      <div class="progress-area">
-        <div class="progress-label"><strong id="progress-count"></strong><span id="progress-percent"></span></div>
-        <progress id="progress" max="100" value="0" aria-label="Confirmed owned card copies"></progress>
-        <div class="progress-meta"><span id="progress-meta"></span><button class="text-button" id="paste-status">Update collection</button></div>
-      </div>
-      <div class="phase-needs" id="phase-needs" hidden>
-        <h3>Wildcards for this phase</h3>
-        <p id="phase-wildcards"></p>
-        <p class="muted small" id="phase-note"></p>
-        <button class="text-button" id="paste-phase-one" type="button" hidden>Add missing card names</button>
-      </div>
+      <details class="deck-summary disclosure" data-panel="deck" open>
+        <summary><span>Deck progress</span><span class="summary-meta" id="progress-count"></span></summary>
+        <div class="progress-area">
+          <progress id="progress" max="100" value="0" aria-label="Confirmed owned card copies"></progress>
+          <div class="progress-meta"><span id="progress-meta"></span><button class="text-button" id="paste-status">Update collection</button></div>
+        </div>
+        <div class="phase-needs" id="phase-needs" hidden>
+          <h3>Wildcards for this phase</h3><p id="phase-wildcards"></p>
+          <p class="muted small" id="phase-note"></p>
+          <button class="text-button" id="paste-phase-one" type="button" hidden>Add missing card names</button>
+        </div>
+      </details>
       <div class="filters">
         <div class="tabs" role="group" aria-label="Card status filter">
           <button type="button" data-filter="all" aria-pressed="true">All cards</button>
@@ -65,6 +71,10 @@
       <article class="panel priority-feature" id="priority-feature" aria-labelledby="priority-card-name"></article>
       <div class="panel priority-queue" aria-labelledby="priority-queue-title">
         <div class="priority-header"><h2 id="priority-queue-title" tabindex="-1">Crafting queue</h2><p id="priority-count" class="muted small"></p></div>
+        <div class="priority-controls">
+          <label class="field">Show cards<select id="priority-scope"><option value="all">All upgrades</option><option value="shared">All five phases</option><option value="phase">Selected phase</option></select></label>
+          <label class="check"><input id="priority-affordable" type="checkbox"> Craftable with my wildcards</label>
+        </div>
         <div id="priority-groups"></div>
       </div>
     </div>
@@ -77,14 +87,11 @@
     </div>
     <div class="resource-grid">
       <div class="resource-inventory">
-        <section class="panel wallet" aria-labelledby="wallet-title">
-          <div class="side-heading"><span class="tile violet" aria-hidden="true">◇</span><div><h2 id="wallet-title">Wildcards you have</h2><p>Enter your current Arena balances</p></div></div>
-          <div class="wallet-grid" id="wallet-grid"></div>
-        </section>
         <section class="panel requirements" aria-labelledby="requirements-title">
-          <h2 id="requirements-title">Wildcards you need</h2>
+          <h2 id="requirements-title">Wildcard wallet</h2>
+          <p class="muted small">Enter the balances you see in Arena.</p>
           <table class="requirements-table" aria-labelledby="requirements-title">
-            <thead><tr><th scope="col">Rarity</th><th scope="col">Required</th><th scope="col">You have</th><th scope="col">Still needed</th></tr></thead>
+            <thead><tr><th scope="col">Rarity</th><th scope="col">Required</th><th scope="col">In wallet</th><th scope="col">Still needed</th></tr></thead>
             <tbody id="requirements-rows"></tbody>
           </table>
           <p class="muted small" id="shortfall-note"></p>
@@ -98,14 +105,18 @@
           <div class="field"><label for="goal-count">WILDCARDS</label><input type="number" min="0" max="9999" id="goal-count" inputmode="numeric"></div>
           <div class="field"><label for="goal-rarity">RARITY</label><select id="goal-rarity"><option value="common">Common</option><option value="uncommon">Uncommon</option><option value="rare">Rare</option><option value="mythic">Mythic</option></select></div>
         </div>
+        <div class="result" aria-live="polite"><div><span>ESTIMATED TIME</span><strong id="estimate"></strong></div><div class="result-secondary"><span id="estimate-packs"></span><span id="estimate-gold"></span></div></div>
+        <label class="field forecast-preset">DAILY ROUTINE<select id="forecast-preset"><option value="quest">Daily quest only</option><option value="wins">Quest + four wins</option><option value="custom">Custom</option></select></label>
         <div class="two">
           <div class="field"><label for="gold">CURRENT GOLD</label><input type="number" min="0" id="gold" inputmode="numeric"></div>
           <div class="field"><label for="daily">GOLD PER DAY</label><input type="number" min="0" id="daily" inputmode="numeric"></div>
+        </div>
+        <details class="disclosure" data-panel="forecast"><summary>Pack rates and track assumptions</summary>
+          <p class="small muted">Quest presets assume 625 gold per quest. Four wins add 550 gold. Enter your own daily rate to use Custom.</p>
+          <div class="two">
           <div class="field"><label for="free">FREE PACKS / WEEK</label><input type="number" min="0" id="free" inputmode="numeric"></div>
           <div class="field"><label for="cost">GOLD PER PACK</label><input type="number" min="1" id="cost" inputmode="numeric"></div>
-        </div>
-        <div class="result" aria-live="polite"><div><span>ESTIMATED TIME</span><strong id="estimate"></strong></div><div class="result-secondary"><span id="estimate-packs"></span><span id="estimate-gold"></span></div></div>
-        <details><summary>Track progress and assumptions</summary>
+          </div>
           <div class="two tracks">
             <div class="field"><label for="uncommon-track">UNCOMMON TRACK (0–5)</label><input type="number" min="0" max="5" id="uncommon-track"></div>
             <div class="field"><label for="rare-track">RARE/MYTHIC TRACK (0–5)</label><input type="number" min="0" max="5" id="rare-track"></div>
@@ -119,9 +130,21 @@
       </section>
     </div>
   </section>
+  <details class="panel disclosure transfer-panel" data-panel="transfer">
+    <summary><span>Transfer progress</span><span class="summary-meta">Backup or restore</span></summary>
+    <div class="transfer-body"><p class="muted small">Move your collection, wildcard balances, decks, and settings between browsers.</p>
+      <button class="button secondary" id="export-progress" type="button">Download backup</button>
+      <button class="button secondary" id="import-progress" type="button">Restore backup</button>
+    </div>
+  </details>
   <footer><span id="save-status">Progress is saved in this browser.</span><a href="https://chatgpt.com/share/6b0ec8aa-e8ec-83e8-a856-1ed6565f3117" target="_blank" rel="noopener">Original deck plan</a></footer>
 </main>
 <dialog id="dialog"><form id="dialog-form"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="button secondary close-dialog" aria-label="Close dialog">×</button></div><div id="dialog-content"></div><p id="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary close-dialog">Cancel</button><button class="button primary" id="dialog-submit"></button></div></form></dialog>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast"><span id="toast-message" role="status"></span><button class="button secondary" id="toast-undo" type="button" hidden>Undo</button></div>
+<div class="card-peek" id="card-peek" role="tooltip" hidden></div>
+<dialog id="card-sheet" class="card-sheet" aria-labelledby="card-sheet-title">
+  <div class="card-sheet-header"><h2 id="card-sheet-title"></h2><button id="close-sheet" class="button secondary" type="button" aria-label="Close card preview">×</button></div>
+  <div id="card-sheet-content"></div>
+</dialog>
 </body>
 </html>
