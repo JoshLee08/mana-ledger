@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Track your Magic: The Gathering Arena deck, wildcards, and crafting goals.">
+<meta name="theme-color" content="#100e17">
+<title>Mana Ledger — Arena deck tracker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="decks.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top" id="site-header"><div class="frame top-inner">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✧</span><span>Mana Ledger <small>MTG ARENA COMPANION</small></span></a>
+  <nav aria-label="Main navigation"><a href="#cards" id="nav-cards" aria-current="page">Target deck</a><a href="#priority" id="nav-priority">Priority Tracker</a><a href="#forecast" id="nav-forecast">Resources</a></nav>
+  <button class="button primary" id="import-deck"><span aria-hidden="true">＋</span> Import deck</button>
+</div></header>
+<main class="frame" id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><h1 id="hero-title" tabindex="-1">Choose your target deck.</h1>
+    <p id="hero-description">Pick a deck and upgrade phase, then mark the cards you own or still need.</p></div>
+  </section>
+  <section class="deck-view" id="cards" aria-label="Target deck">
+    <div class="panel target-panel">
+      <div class="deck-head">
+        <div class="field"><label for="deck">Deck</label><select id="deck"></select></div>
+        <div class="field" id="phase-field"><label for="phase">Upgrade phase</label><select id="phase"></select></div>
+        <a class="button primary" href="#forecast">View resources</a>
+      </div>
+    </div>
+    <div class="panel deck-panel">
+      <div class="collection-head"><div><h2>Deck cards</h2><p id="deck-description"></p></div><button class="button secondary" id="copy-list">Copy Arena list</button></div>
+      <div class="progress-area">
+        <div class="progress-label"><strong id="progress-count"></strong><span id="progress-percent"></span></div>
+        <progress id="progress" max="100" value="0" aria-label="Confirmed owned card copies"></progress>
+        <div class="progress-meta"><span id="progress-meta"></span><button class="text-button" id="paste-status">Update collection</button></div>
+      </div>
+      <div class="phase-needs" id="phase-needs" hidden>
+        <h3>Wildcards for this phase</h3>
+        <p id="phase-wildcards"></p>
+        <p class="muted small" id="phase-note"></p>
+        <button class="text-button" id="paste-phase-one" type="button" hidden>Add missing card names</button>
+      </div>
+      <div class="filters">
+        <div class="tabs" role="group" aria-label="Card status filter">
+          <button type="button" data-filter="all" aria-pressed="true">All cards</button>
+          <button type="button" data-filter="needed" aria-pressed="false">Needed</button>
+          <button type="button" data-filter="owned" aria-pressed="false">Owned</button>
+          <button type="button" data-filter="unchecked" aria-pressed="false">Unchecked</button>
+        </div>
+        <div class="search-row">
+          <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search cards" placeholder="Search cards…"></div>
+          <select id="rarity-filter" aria-label="Filter by rarity"><option value="all">All rarities</option><option value="common">Common</option><option value="uncommon">Uncommon</option><option value="rare">Rare</option><option value="mythic">Mythic</option><option value="unknown">Unassigned</option><option value="basic">Basic land</option></select>
+        </div>
+      </div>
+      <div id="card-heading" class="row card-heading"><span>Card name</span><span>Rarity</span><span>Collection</span></div>
+      <div id="card-rows"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+  <section class="priority-view" id="priority" aria-label="Priority Tracker" hidden>
+    <div class="priority-layout">
+      <article class="panel priority-feature" id="priority-feature" aria-labelledby="priority-card-name"></article>
+      <div class="panel priority-queue" aria-labelledby="priority-queue-title">
+        <div class="priority-header"><h2 id="priority-queue-title" tabindex="-1">Crafting queue</h2><p id="priority-count" class="muted small"></p></div>
+        <div id="priority-groups"></div>
+      </div>
+    </div>
+    <p class="panel priority-empty" id="priority-empty" hidden></p>
+  </section>
+  <section class="resource-view" id="forecast" aria-label="Resources" hidden>
+    <div class="panel resource-target">
+      <div><p>Target deck</p><h2 id="resource-deck"></h2><span id="resource-phase"></span></div>
+      <a class="button secondary" href="#cards">Change target deck</a>
+    </div>
+    <div class="resource-grid">
+      <div class="resource-inventory">
+        <section class="panel wallet" aria-labelledby="wallet-title">
+          <div class="side-heading"><span class="tile violet" aria-hidden="true">◇</span><div><h2 id="wallet-title">Wildcards you have</h2><p>Enter your current Arena balances</p></div></div>
+          <div class="wallet-grid" id="wallet-grid"></div>
+        </section>
+        <section class="panel requirements" aria-labelledby="requirements-title">
+          <h2 id="requirements-title">Wildcards you need</h2>
+          <table class="requirements-table" aria-labelledby="requirements-title">
+            <thead><tr><th scope="col">Rarity</th><th scope="col">Required</th><th scope="col">You have</th><th scope="col">Still needed</th></tr></thead>
+            <tbody id="requirements-rows"></tbody>
+          </table>
+          <p class="muted small" id="shortfall-note"></p>
+          <a href="#cards" id="review-collection">Review deck cards</a>
+        </section>
+      </div>
+      <section class="panel forecast" aria-labelledby="forecast-title">
+        <div class="side-heading"><span class="tile amber" aria-hidden="true">◴</span><div><h2 id="forecast-title">Resource forecast</h2><p>Plan your next crafting milestone</p></div></div>
+        <div class="field"><label for="forecast-mode">FORECAST TARGET</label><select id="forecast-mode"><option value="goal">Custom wildcard goal</option><option value="deck">Tracked deck needs</option></select></div>
+        <div class="two" id="goal-fields">
+          <div class="field"><label for="goal-count">WILDCARDS</label><input type="number" min="0" max="9999" id="goal-count" inputmode="numeric"></div>
+          <div class="field"><label for="goal-rarity">RARITY</label><select id="goal-rarity"><option value="common">Common</option><option value="uncommon">Uncommon</option><option value="rare">Rare</option><option value="mythic">Mythic</option></select></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="gold">CURRENT GOLD</label><input type="number" min="0" id="gold" inputmode="numeric"></div>
+          <div class="field"><label for="daily">GOLD PER DAY</label><input type="number" min="0" id="daily" inputmode="numeric"></div>
+          <div class="field"><label for="free">FREE PACKS / WEEK</label><input type="number" min="0" id="free" inputmode="numeric"></div>
+          <div class="field"><label for="cost">GOLD PER PACK</label><input type="number" min="1" id="cost" inputmode="numeric"></div>
+        </div>
+        <div class="result" aria-live="polite"><div><span>ESTIMATED TIME</span><strong id="estimate"></strong></div><div class="result-secondary"><span id="estimate-packs"></span><span id="estimate-gold"></span></div></div>
+        <details><summary>Track progress and assumptions</summary>
+          <div class="two tracks">
+            <div class="field"><label for="uncommon-track">UNCOMMON TRACK (0–5)</label><input type="number" min="0" max="5" id="uncommon-track"></div>
+            <div class="field"><label for="rare-track">RARE/MYTHIC TRACK (0–5)</label><input type="number" min="0" max="5" id="rare-track"></div>
+            <div class="field"><label for="rare-cycle">RARES SINCE LAST MYTHIC (0–4)</label><input type="number" min="0" max="4" id="rare-cycle"></div>
+            <div class="field"><label for="golden-track">GOLDEN PACK METER (0–9)</label><input type="number" min="0" max="9" id="golden-track"></div>
+          </div>
+          <label class="check"><input id="eligible" type="checkbox"> Purchased packs qualify for Golden Packs</label>
+          <p class="small muted">Uses average booster drops and track rewards. Free packs are spread evenly through the week. The estimate excludes Vault rewards and cards you might open directly.</p>
+          <a href="https://magic.wizards.com/en/mtgarena/drop-rates" target="_blank" rel="noopener">Official Arena reward rates</a>
+        </details>
+      </section>
+    </div>
+  </section>
+  <footer><span id="save-status">Progress is saved in this browser.</span><a href="https://chatgpt.com/share/6b0ec8aa-e8ec-83e8-a856-1ed6565f3117" target="_blank" rel="noopener">Original deck plan</a></footer>
+</main>
+<dialog id="dialog"><form id="dialog-form"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="button secondary close-dialog" aria-label="Close dialog">×</button></div><div id="dialog-content"></div><p id="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary close-dialog">Cancel</button><button class="button primary" id="dialog-submit"></button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
