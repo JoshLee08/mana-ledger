@@ -322,9 +322,16 @@ window.addEventListener('resize', positionPeek);
 document.addEventListener('keydown', event => { if (event.key === 'Escape') hideCardPeek(); });
 
 const sheet = $('card-sheet');
+let sheetTrigger;
+sheet.addEventListener('close', () => {
+  if (sheet.open) return;
+  if (sheetTrigger?.isConnected) sheetTrigger.focus({preventScroll: true});
+  sheetTrigger = undefined;
+});
 $('close-sheet').addEventListener('click', () => sheet.close());
-function openCardSheet(card, collection = activeCollection()) {
+function openCardSheet(card, collection, trigger) {
   hideCardPeek();
+  sheetTrigger = trigger;
   $('card-sheet-title').textContent = card.name;
   const rarity = cardRarity(card, state.rarities);
   const phase = phaseLabel(card.phases || phaseMembership.get(card.key));
@@ -418,7 +425,7 @@ function renderPriority() {
           const previousChoice = groups.querySelector('[aria-pressed=true]');
           previousChoice?.setAttribute('aria-pressed', 'false');
           choice.setAttribute('aria-pressed', 'true');
-          openCardSheet(entry, {[entry.key]: entry.owned});
+          openCardSheet(entry, {[entry.key]: entry.owned}, choice);
         } else {
           renderPriority();
           const target = focusCurrentCard(entry.key);
@@ -618,7 +625,7 @@ function renderCards() {
     const rarity = cardRarity(card, state.rarities);
     const status = cardStatus(card, collection);
     const row = element('div', 'row');
-    const name = button(card.name, 'card-preview-trigger', () => openCardSheet(card, collection));
+    const name = button(card.name, 'card-preview-trigger', () => openCardSheet(card, collection, name));
     name.dataset.cardKey = card.key;
     addCardPeek(name, card);
     const title = element('div', 'card-name');
@@ -936,3 +943,4 @@ $('import-progress').addEventListener('click', () => {
 
 refresh();
 renderView();
+
