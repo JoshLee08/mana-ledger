@@ -2,7 +2,9 @@
 
 Mana Ledger tracks your MTG Arena target decks, the cards you still need, and the wildcards required to craft them.
 
-[Open the hosted Mana Ledger site](https://mana-ledger-arena.josh-lee-1080.chatgpt.site)
+[Open Mana Ledger on GitHub Pages](https://joshlee08.github.io/mana-ledger/)
+
+The public GitHub Pages site requires no ChatGPT or GitHub login. Progress saves in your browser. Use **Transfer progress → Download backup** and **Restore backup** to move your data between browsers or from the previous ChatGPT-hosted site. Browser storage is separate for each website address; progress does not transfer automatically.
 
 You can also download this repository as a ZIP, extract it, and open `index.html` in a modern browser. The local copy requires no build step or ChatGPT account. Card previews can load images from online card databases. Collection edits and wildcard balances are stored in your browser.
 
@@ -21,7 +23,7 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000), select **Sign in**, and cho
 
 The default database is `instance/mana-ledger.sqlite3`. Keep this file when you restart or move the server. To move data from a static copy of Mana Ledger, use **Transfer progress → Download backup** there, then sign in to the Python app and use **Restore backup**. Existing local progress at the same web address can carry over when you first sign in.
 
-For remote use, run `server:create_app()` with a production WSGI server behind HTTPS and point `MANA_LEDGER_DB` to a persistent SQLite volume. Accounts and collections belong to that Python installation. The hosted ChatGPT site has its own sign-in and storage. GitHub Pages can publish the static tracker, and its **Account** link opens the hosted site. GitHub Pages cannot run the Python server.
+For remote use, run `server:create_app()` with a production WSGI server behind HTTPS and point `MANA_LEDGER_DB` to a persistent SQLite volume. Accounts and collections belong to that Python installation. The hosted ChatGPT site has its own sign-in and storage. GitHub Pages publishes the static tracker with browser storage and no account requirement. GitHub Pages cannot run the Python server; the **Account** link is available only when using that server.
 
 ## Captain America, Team Leader
 

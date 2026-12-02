@@ -1229,6 +1229,7 @@ async function initializeAccount() {
 
 if (backendAvailable) {
   $('account-link').href = '/account';
+  $('account-link').hidden = false;
   $('workspace').setAttribute('aria-busy', 'true');
   $('sync-account').addEventListener('click', () => {
     if ($('workspace').inert) initializeAccount();
