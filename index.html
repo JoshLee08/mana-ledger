@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="decks.js"></script>
 <script defer src="model.js"></script>
+<script defer src="arena-sources.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -26,8 +27,20 @@
   <section class="deck-view" id="cards" aria-label="Target deck">
     <div class="panel target-panel">
       <div class="deck-head">
-        <div class="field"><label for="deck">Deck</label><select id="deck"></select></div>
-        <div class="field" id="phase-field"><label for="phase">Upgrade phase</label><select id="phase"></select></div>
+        <div class="field picker" id="deck-field">
+          <span class="picker-label" id="deck-label">Target deck</span>
+          <button class="picker-trigger" id="deck" type="button" role="combobox" aria-expanded="false" aria-controls="deck-options" aria-labelledby="deck-label deck-value">
+            <span id="deck-value"></span>
+          </button>
+          <div class="picker-options" id="deck-options" role="listbox" aria-labelledby="deck-label" hidden></div>
+        </div>
+        <div class="field picker" id="phase-field">
+          <span class="picker-label" id="phase-label">Target phase</span>
+          <button class="picker-trigger" id="phase" type="button" role="combobox" aria-expanded="false" aria-controls="phase-options" aria-labelledby="phase-label phase-value">
+            <span id="phase-value"></span>
+          </button>
+          <div class="picker-options" id="phase-options" role="listbox" aria-labelledby="phase-label" hidden></div>
+        </div>
         <a class="button primary" href="#forecast">View resources</a>
       </div>
     </div>
@@ -59,6 +72,7 @@
         <div class="search-row">
           <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search cards" placeholder="Search cards…"></div>
           <select id="rarity-filter" aria-label="Filter by rarity"><option value="all">All rarities</option><option value="common">Common</option><option value="uncommon">Uncommon</option><option value="rare">Rare</option><option value="mythic">Mythic</option><option value="unknown">Unassigned</option><option value="basic">Basic land</option></select>
+          <div class="field"><label for="source-filter">Pack / set</label><select id="source-filter"><option value="all">All packs and sets</option></select></div>
         </div>
       </div>
       <div id="card-heading" class="row card-heading"><span>Card name</span><span>Rarity</span><span>Collection</span></div>

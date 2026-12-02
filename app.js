@@ -104,6 +104,152 @@ function button(label, classes, onClick) {
   return node;
 }
 
+function createPicker(id, onSelect) {
+  const trigger = $(id);
+  const field = trigger.parentElement;
+  const menu = $(id + '-options');
+  const value = $(id + '-value');
+  let options = [];
+  let selected = -1;
+  let active = -1;
+  let search = '';
+  let lastTyped = 0;
+
+  function positionMenu() {
+    if (menu.hidden) return;
+    const triggerRect = trigger.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const bottom = top + (viewport?.height ?? document.documentElement.clientHeight);
+    const headerBottom = $('site-header').getBoundingClientRect().bottom;
+    const above = triggerRect.top - Math.max(top, headerBottom) - 12;
+    const below = bottom - triggerRect.bottom - 12;
+    const height = Math.min(menu.scrollHeight + 2, 320);
+    const flip = below < height && above > below;
+    menu.classList.toggle('opens-up', flip);
+    menu.style.setProperty('--picker-room', Math.max(64, flip ? above : below) + 'px');
+  }
+
+  function highlight(index, reveal = true) {
+    if (active >= 0) menu.children[active].classList.remove('is-active');
+    active = index;
+    const item = menu.children[index];
+    if (!item) return;
+    item.classList.add('is-active');
+    trigger.setAttribute('aria-activedescendant', item.id);
+    if (!reveal) return;
+    const itemRect = item.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    if (itemRect.top < menuRect.top + 5) menu.scrollTop -= menuRect.top + 5 - itemRect.top;
+    else if (itemRect.bottom > menuRect.bottom - 5) menu.scrollTop += itemRect.bottom - menuRect.bottom + 5;
+  }
+
+  function open(index = selected) {
+    if (!options.length) return;
+    menu.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    positionMenu();
+    highlight(Math.max(0, index));
+  }
+
+  function close() {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.removeAttribute('aria-activedescendant');
+    menu.children[active]?.classList.remove('is-active');
+    active = -1;
+    search = '';
+  }
+
+  function choose(index) {
+    const choice = options[index];
+    if (!choice) return;
+    close();
+    trigger.focus({preventScroll: true});
+    if (index !== selected) onSelect(choice.value);
+  }
+
+  trigger.addEventListener('click', () => {
+    if (menu.hidden) open();
+    else close();
+  });
+  trigger.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const {key} = event;
+    if (key === 'Tab') {
+      close();
+      return;
+    }
+    if (key === 'Escape' && !menu.hidden) {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) {
+      event.preventDefault();
+      const index = key === 'Home' ? 0 : key === 'End' ? options.length - 1
+        : menu.hidden ? selected : active + (key === 'ArrowDown' ? 1 : -1);
+      if (menu.hidden) open(index);
+      else highlight(Math.max(0, Math.min(index, options.length - 1)));
+      return;
+    }
+    if (!menu.hidden && (key === 'Enter' || key === ' ')) {
+      event.preventDefault();
+      choose(active);
+      return;
+    }
+    if (key.length !== 1 || key === ' ' || event.isComposing) return;
+    event.preventDefault();
+    const nextLetter = key.toLocaleLowerCase();
+    search = event.timeStamp - lastTyped < 700 ? search + nextLetter : nextLetter;
+    lastTyped = event.timeStamp;
+    const prefix = [...search].every(letter => letter === nextLetter) ? nextLetter : search;
+    const start = menu.hidden ? selected : active;
+    for (let step = 1; step <= options.length; step++) {
+      const index = (start + step) % options.length;
+      const label = options[index].label.toLocaleLowerCase();
+      if (label.startsWith(prefix) || label.replace(/^\d+ · /, '').startsWith(prefix)) {
+        if (menu.hidden) open(index);
+        else highlight(index);
+        break;
+      }
+    }
+  });
+  menu.addEventListener('mousedown', event => {
+    if (event.target.closest('[role="option"]')) event.preventDefault();
+  });
+  menu.addEventListener('click', event => {
+    const item = event.target.closest('[role="option"]');
+    if (item) choose(Number(item.dataset.index));
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!field.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', event => {
+    if (!field.contains(event.target)) close();
+  });
+  window.addEventListener('resize', positionMenu);
+  window.addEventListener('scroll', positionMenu, {passive: true});
+  window.visualViewport?.addEventListener('resize', positionMenu);
+  window.addEventListener('hashchange', close);
+
+  return (choices, selection) => {
+    close();
+    options = choices;
+    selected = options.findIndex(choice => choice.value === selection);
+    value.textContent = options[selected]?.label ?? options[0]?.label ?? '';
+    menu.replaceChildren(...options.map(({label}, index) => {
+      const item = element('div', 'picker-option', label);
+      item.id = id + '-option-' + index;
+      item.dataset.index = index;
+      item.setAttribute('role', 'option');
+      item.setAttribute('aria-selected', String(index === selected));
+      return item;
+    }));
+  };
+}
+
 let toastTimer;
 function notify(message, undo) {
   const toast = $('toast');
@@ -500,21 +646,89 @@ function renderPhaseOverview() {
   $('phase-grid').replaceChildren(...choices);
 }
 
+const cardNameOrder = new Intl.Collator(undefined, {sensitivity: 'base', numeric: true});
+const sourceTypes = ['Arena pack', 'Arena set', 'Tabletop deck'];
+
+function sourcesFor(card) {
+  const release = card.printing.split(' · ')[0].toLowerCase();
+  if (basicLands.has(card.key)) {
+    return Object.hasOwn(arenaSources.names, release) ? [{code: release, type: 1}] : [];
+  }
+  const [packs, sets, decks] = Object.hasOwn(arenaSources.cards, card.key)
+    ? arenaSources.cards[card.key] : [[], [], []];
+  const entries = [
+    ...packs.map(code => ({code, type: 0})),
+    ...sets.map(code => ({code, type: 1})),
+    ...decks.map(code => ({code, type: 2}))
+  ];
+  if (!release || !Object.hasOwn(arenaSources.names, release)) return entries;
+  const imported = entries.findIndex(entry => entry.code === release);
+  if (imported < 0) entries.push({code: release, type: 1});
+  else if (entries[imported].type === 0) entries.unshift(...entries.splice(imported, 1));
+  return entries;
+}
+
+function populateSourceFilter(cards) {
+  const select = $('source-filter');
+  const selection = select.value;
+  const sources = new Map();
+  for (const card of cards) {
+    for (const {code, type} of sourcesFor(card)) {
+      sources.set(code, Math.min(sources.get(code) ?? type, type));
+    }
+  }
+  const groups = ['Arena packs', 'Arena sets and other releases', 'Tabletop decks'].map(label => {
+    const group = element('optgroup');
+    group.label = label;
+    return group;
+  });
+  const ordered = [...sources].sort(([a], [b]) => cardNameOrder.compare(arenaSources.names[a], arenaSources.names[b]));
+  for (const [code, type] of ordered) groups[type].append(option(code, arenaSources.names[code]));
+  select.replaceChildren(option('all', 'All packs and sets'), ...groups.filter(group => group.childElementCount));
+  select.value = sources.has(selection) ? selection : 'all';
+}
+
+function cardSourcesLabel(card, sources, selectedSource) {
+  const caption = element('span', 'card-sources');
+  const entry = sources.find(source => source.code === selectedSource) ?? sources[0];
+  if (!entry) {
+    caption.textContent = card.printing ? 'Set · ' + card.printing.split(' · ')[0].toUpperCase() : 'Source unlisted';
+    return caption;
+  }
+  caption.append(element('span', 'card-source-label', sourceTypes[entry.type] + ' · ' + arenaSources.names[entry.code]));
+  if (sources.length === 1) return caption;
+  const more = button('All sources (' + sources.length + ')', 'text-button source-details', () => {
+    const list = element('ul', 'source-list');
+    for (const source of sources) {
+      const row = element('li');
+      row.append(element('span', 'muted small', sourceTypes[source.type]), element('strong', '', arenaSources.names[source.code]));
+      list.append(row);
+    }
+    const note = element('p', 'muted small', 'Arena packs list possible pulls. Check the Arena store for current pack availability.');
+    showDialog(card.name + ' sources', [list, note], 'Done', () => {});
+  });
+  more.setAttribute('aria-label', 'All sources for ' + card.name);
+  caption.append(more);
+  return caption;
+}
+
 function renderDeck() {
-  $('deck').replaceChildren(...[baseDeck, ...state.decks].map(deck => option(deck.id, deck.name)));
-  $('deck').value = activeDeck().id;
+  updateDeckPicker([baseDeck, ...state.decks].map(deck => ({value: deck.id, label: deck.name})), activeDeck().id);
   $('phase-field').hidden = activeDeck().id !== baseDeck.id;
-  $('phase').value = String(state.phase);
+  $('deck-field').parentElement.classList.toggle('single-picker', $('phase-field').hidden);
+  updatePhasePicker(phaseChoices, state.phase);
+  populateSourceFilter(activeCards());
   selectedPhaseOption.textContent = 'Selected phase · ' + (state.phase + 1);
   $('deck-description').textContent = activeDeck().id === baseDeck.id ? 'Captain America upgrade plan · Brawl' : 'Imported Arena deck list';
   $('resource-deck').textContent = activeDeck().name;
   $('resource-phase').textContent = activeDeck().id === baseDeck.id ? phaseNames[state.phase] : '';
   $('resource-phase').hidden = !$('resource-phase').textContent;
 }
-$('phase').replaceChildren(...phaseNames.map((name, index) => option(String(index), (index + 1) + ' · ' + name)));
+const phaseChoices = phaseNames.map((name, index) => ({value: index, label: (index + 1) + ' · ' + name}));
 function resetFilters() {
   statusFilter = activeDeck().id === baseDeck.id ? 'needed' : 'all';
   $('rarity-filter').value = 'all';
+  $('source-filter').value = 'all';
   $('search').value = '';
   page = 0;
 }
@@ -525,13 +739,13 @@ function refresh() {
   renderResources();
   renderPriority();
 }
-$('deck').addEventListener('change', event => {
-  state.deck = event.target.value;
+const updateDeckPicker = createPicker('deck', value => {
+  state.deck = value;
   resetFilters();
   save();
   refresh();
 });
-$('phase').addEventListener('change', event => selectPhase(Number(event.target.value)));
+const updatePhasePicker = createPicker('phase', selectPhase);
 
 function editCard(card, focusRarity = false, collection = activeCollection()) {
   const status = element('select');
@@ -600,8 +814,11 @@ function renderCards() {
   document.querySelectorAll('[data-filter]').forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.filter === statusFilter));
   const query = cardKey($('search').value);
   const selectedRarity = $('rarity-filter').value;
+  const selectedSource = $('source-filter').value;
+  const sourcesByCard = new Map(cards.map(card => [card.key, sourcesFor(card)]));
   const visible = cards.filter(card => {
-    return (!query || card.key.includes(query)) &&
+    const matchesSource = selectedSource === 'all' || sourcesByCard.get(card.key).some(source => source.code === selectedSource);
+    return matchesSource && (!query || card.key.includes(query)) &&
       (statusFilter === 'all' || cardStatus(card, collection) === statusFilter) &&
       (selectedRarity === 'all' || cardRarity(card, state.rarities) === selectedRarity);
   });
@@ -612,7 +829,7 @@ function renderCards() {
   $('card-heading').hidden = !visible.length;
   pagination.hidden = !visible.length;
   if (!visible.length) {
-    const blank = activePhaseOne() && statusFilter === 'needed' && !query && selectedRarity === 'all'
+    const blank = activePhaseOne() && statusFilter === 'needed' && !query && selectedRarity === 'all' && selectedSource === 'all'
       ? 'No tracked missing cards in Phase 1.'
       : 'No cards match these filters.';
     rows.append(element('p', 'empty', blank));
@@ -633,6 +850,9 @@ function renderCards() {
     if (newCards.has(card.key)) title.append(element('span', 'phase-new', 'New this phase'));
     const meta = [card.commander ? 'Commander' : '', card.printing, card.qty > 1 ? '×' + card.qty : ''].filter(Boolean);
     if (meta.length) title.append(element('small', 'card-detail', meta.join(' · ')));
+    if (!basicLands.has(card.key) || card.printing || selectedSource !== 'all') {
+      title.append(cardSourcesLabel(card, sourcesByCard.get(card.key), selectedSource));
+    }
     const owned = status === 'owned' ? '✓ Owned' : status === 'needed' ? plural(card.qty - collection[card.key], 'needed', 'needed') : 'Unchecked';
     const rarityLabel = rarityNames[rarity];
     const rarityControl = rarity === 'basic' ? element('span', 'rarity', rarityLabel) : button(rarityLabel, 'rarity ' + rarity, () => editCard(card, true));
@@ -665,7 +885,9 @@ document.querySelectorAll('[data-filter]').forEach(tab => tab.addEventListener('
   renderCards();
 }));
 $('search').addEventListener('input', () => { page = 0; renderCards(); });
-$('rarity-filter').addEventListener('change', () => { page = 0; renderCards(); });
+for (const filter of [$('rarity-filter'), $('source-filter')]) {
+  filter.addEventListener('change', () => { page = 0; renderCards(); });
+}
 
 $('import-deck').addEventListener('click', () => {
   const name = element('input');
