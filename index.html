@@ -10,16 +10,29 @@
 <script defer src="decks.js"></script>
 <script defer src="model.js"></script>
 <script defer src="arena-sources.js"></script>
+<script defer src="account-sync.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <header class="top" id="site-header"><div class="frame top-inner">
   <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✧</span><span>Mana Ledger <small>MTG ARENA COMPANION</small></span></a>
   <nav aria-label="Main navigation"><a href="#cards" id="nav-cards" aria-current="page">Target deck</a><a href="#priority" id="nav-priority">Priority Tracker</a><a href="#forecast" id="nav-forecast">Resources</a></nav>
-  <button class="button primary" id="import-deck"><span aria-hidden="true">＋</span> Import deck</button>
+  <div class="header-actions">
+    <button class="button primary" id="import-deck"><span aria-hidden="true">＋</span> Import deck</button>
+    <a class="button secondary" id="account-link" href="https://mana-ledger-arena.josh-lee-1080.chatgpt.site">Account</a>
+  </div>
 </div></header>
 <a class="skip-link" href="#hero-title">Skip to content</a>
 <main class="frame" id="top">
+  <aside class="panel account-notice" id="account-notice" aria-labelledby="account-notice-title" hidden>
+    <strong id="account-notice-title">Choose which progress to keep</strong>
+    <p>Your browser and account have different saved progress.</p>
+    <div>
+      <button type="button" class="button secondary" id="keep-account">Use account progress</button>
+      <button type="button" class="button secondary" id="keep-browser">Save this browser’s progress to account</button>
+    </div>
+  </aside>
+  <div id="workspace">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy"><h1 id="hero-title" tabindex="-1">Choose your target deck.</h1>
     <p id="hero-description">Pick a deck and upgrade phase, then mark the cards you own or still need.</p></div>
@@ -151,7 +164,9 @@
       <button class="button secondary" id="import-progress" type="button">Restore backup</button>
     </div>
   </details>
-  <footer><span id="save-status">Progress is saved in this browser.</span><a href="https://chatgpt.com/share/6b0ec8aa-e8ec-83e8-a856-1ed6565f3117" target="_blank" rel="noopener">Original deck plan</a></footer>
+  </div>
+  <footer><span id="save-status" role="status">Progress is saved in this browser.</span>
+    <button type="button" class="text-button" id="sync-account" hidden>Sync now</button><a href="https://chatgpt.com/share/6b0ec8aa-e8ec-83e8-a856-1ed6565f3117" target="_blank" rel="noopener">Original deck plan</a></footer>
 </main>
 <dialog id="dialog"><form id="dialog-form"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="button secondary close-dialog" aria-label="Close dialog">×</button></div><div id="dialog-content"></div><p id="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary close-dialog">Cancel</button><button class="button primary" id="dialog-submit"></button></div></form></dialog>
 <div class="toast" id="toast"><span id="toast-message" role="status"></span><button class="button secondary" id="toast-undo" type="button" hidden>Undo</button></div>

@@ -18,25 +18,29 @@ const defaults = {
   settings: {mode: 'deck', goalCount: 13, goalRarity: 'uncommon', gold: 0, daily: 1175, free: 2, cost: 1000, uncommonTrack: 0, rareTrack: 0, rareCycle: 0, goldenTrack: 0, eligible: true}
 };
 const state = structuredClone(defaults);
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (saved) {
-    Object.assign(state, saved);
-    state.wallet = {...defaults.wallet, ...saved.wallet};
-    state.settings = {...defaults.settings, ...saved.settings};
-    if (!saved.phaseOneSnapshotApplied) {
-      state.collection = {...saved.collection, ...phaseOneCollection};
-      const {mode, goalCount, goalRarity} = state.settings;
-      if (mode === 'goal' && goalCount === 13 && goalRarity === 'uncommon') state.settings.mode = 'deck';
-    }
-    if (!saved.phaseTwoSnapshotApplied) {
-      state.collection = {...state.collection, ...phaseTwoCollection};
-    }
-    if (!saved.phaseOneSnapshotApplied || !saved.phaseTwoSnapshotApplied) save();
+const backendAvailable = Boolean(document.querySelector('meta[name="mana-ledger-backend"]'));
+const accountProgress = backendAvailable ? new AccountProgress(showSyncStatus, applyAccountProgress) : null;
+let browserSaveKey = storageKey;
+if (backendAvailable) $('workspace').inert = true;
+
+function restoreProgress(saved) {
+  Object.assign(state, structuredClone(defaults));
+  if (!saved) return;
+  Object.assign(state, saved);
+  state.wallet = {...defaults.wallet, ...saved.wallet};
+  state.settings = {...defaults.settings, ...saved.settings};
+  state.panels = saved.panels ?? {};
+  if (!saved.phaseOneSnapshotApplied || !saved.phaseTwoSnapshotApplied) {
+    state.collection = {
+      ...(!saved.phaseOneSnapshotApplied ? phaseOneCollection : {}),
+      ...(!saved.phaseTwoSnapshotApplied ? phaseTwoCollection : {}),
+      ...saved.collection
+    };
   }
-} catch {
-  $('save-status').textContent = 'Saved progress could not be loaded.';
+  state.phaseOneSnapshotApplied = true;
+  state.phaseTwoSnapshotApplied = true;
 }
+if (!backendAvailable) restoreProgress(browserRead(storageKey));
 let statusFilter = state.deck === baseDeck.id ? 'needed' : 'all';
 let page = 0;
 const pageSize = 10;
@@ -71,7 +75,8 @@ function rememberPanel(panel) {
   if (panel.open) panel.setAttribute('data-default-open', '');
   if (Object.hasOwn(state.panels, key)) panel.open = state.panels[key];
   panel.addEventListener('toggle', () => {
-    if (!panel.isConnected || state.panels[key] === panel.open) return;
+    if (!panel.isConnected || $('workspace').inert ||
+        (state.panels[key] ?? panel.hasAttribute('data-default-open')) === panel.open) return;
     state.panels[key] = panel.open;
     save();
   });
@@ -79,11 +84,10 @@ function rememberPanel(panel) {
 document.querySelectorAll('details[data-panel]').forEach(rememberPanel);
 
 function save() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(state));
-    $('save-status').textContent = 'Progress is saved in this browser.';
-  } catch {
-    $('save-status').textContent = 'Browser storage is unavailable. Changes last until you close this page.';
+  if (accountProgress?.account) accountProgress.queue(state);
+  else {
+    const saved = browserWrite(browserSaveKey, state);
+    $('save-status').textContent = saved ? 'Progress is saved in this browser.' : 'Browser storage is unavailable. Changes last until you close this page.';
   }
 }
 function element(tag, classes, text) {
@@ -1163,6 +1167,81 @@ $('import-progress').addEventListener('click', () => {
   });
 });
 
-refresh();
-renderView();
 
+const syncLabels = {
+  ready: 'Account saving is on. Changes sync automatically.',
+  saved: 'Progress saved to your account.',
+  pending: 'Saved on this device. Syncing to your account…',
+  saving: 'Syncing progress…',
+  offline: 'Changes are saved on this device. Try syncing again when you’re online.',
+  memory: 'Changes are held in this tab. Keep it open and try syncing again.',
+  failed: 'The account couldn’t be reached. Try again.',
+  invalid: 'Some progress could not be synced. Your current copy is saved on this device.',
+  reauthenticate: 'Sign in again to finish syncing your progress.',
+  conflict: 'Progress differs between this browser and your account.'
+};
+
+function showSyncStatus(status) {
+  $('save-status').textContent = syncLabels[status];
+  $('account-notice').hidden = status !== 'conflict';
+  $('sync-account').disabled = status === 'saving' || status === 'conflict';
+  if (status === 'reauthenticate') $('account-link').textContent = 'Sign in';
+}
+
+function applyAccountProgress(progress) {
+  restoreProgress(progress);
+  document.querySelectorAll('details[data-panel]').forEach(panel => {
+    panel.open = state.panels[panel.dataset.panel] ?? panel.hasAttribute('data-default-open');
+  });
+  syncResourceInputs();
+  resetFilters();
+  refresh();
+}
+
+async function initializeAccount() {
+  $('save-status').textContent = 'Checking your account…';
+  $('sync-account').disabled = true;
+  try {
+    const claimed = browserRead(legacyClaimKey);
+    const progress = await accountProgress.start(claimed ? null : browserRead(storageKey));
+    const account = accountProgress.account;
+    if (!account && claimed) browserSaveKey = 'mana-ledger-guest-v1';
+    applyAccountProgress(!account && claimed ? browserRead(browserSaveKey) : progress);
+    $('account-link').textContent = account ? 'Account' : 'Sign in';
+    $('sync-account').hidden = !account;
+    $('sync-account').textContent = 'Sync now';
+    if (account) {
+      if (accountProgress.conflict) showSyncStatus('conflict');
+      else if (accountProgress.pending) accountProgress.queue(state);
+      else showSyncStatus(accountProgress.revision ? 'saved' : 'ready');
+    } else {
+      $('save-status').textContent = 'Progress is saved in this browser. Sign in to sync it.';
+    }
+    $('workspace').inert = false;
+    $('workspace').removeAttribute('aria-busy');
+    renderView();
+  } catch {
+    showSyncStatus('failed');
+    $('sync-account').hidden = false;
+    $('sync-account').textContent = 'Try again';
+  }
+}
+
+if (backendAvailable) {
+  $('account-link').href = '/account';
+  $('workspace').setAttribute('aria-busy', 'true');
+  $('sync-account').addEventListener('click', () => {
+    if ($('workspace').inert) initializeAccount();
+    else accountProgress.sync(true);
+  });
+  $('keep-account').addEventListener('click', () => accountProgress.resolve(false));
+  $('keep-browser').addEventListener('click', () => {
+    accountProgress.progress = structuredClone(state);
+    accountProgress.resolve(true);
+  });
+  window.addEventListener('online', () => accountProgress.sync());
+  initializeAccount();
+} else {
+  refresh();
+  renderView();
+}

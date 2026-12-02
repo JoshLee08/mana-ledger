@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account · Mana Ledger</title>
+  <link rel="stylesheet" href="{{ url_for('assets', asset='style.css') }}">
+</head>
+<body class="account-page">
+  <main class="frame account-shell">
+    <a href="{{ url_for('index') }}">Back to Mana Ledger</a>
+    <section class="panel account-form">
+      {% if user %}
+        <h1>Account</h1>
+        <p>Signed in as <strong>{{ user["username"] }}</strong>.</p>
+        <form method="post" action="{{ url_for('sign_out') }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button type="submit" class="button secondary">Sign out</button>
+        </form>
+      {% else %}
+        <h1>{{ 'Create account' if mode == 'register' else 'Sign in' }}</h1>
+        <p>Save your decks, card counts, and wildcards to this Mana Ledger server.</p>
+        {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
+        <form method="post">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" required minlength="3" maxlength="32" autocomplete="username"
+                   pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{2,31}" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required maxlength="256"
+                   {% if mode == 'register' %}minlength="12"{% endif %}
+                   autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}">
+          </div>
+          <button type="submit" class="button primary">{{ 'Create account' if mode == 'register' else 'Sign in' }}</button>
+        </form>
+        {% if mode == 'register' %}
+          <a href="{{ url_for('account') }}">Already have an account? Sign in</a>
+        {% else %}
+          <a href="{{ url_for('account', mode='register') }}">Create an account</a>
+        {% endif %}
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

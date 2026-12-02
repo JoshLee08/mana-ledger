@@ -483,3 +483,25 @@ progress::-moz-progress-bar { transition: inline-size var(--motion-panel) var(--
   .row .rarity, .row .card-status { padding-inline: 5px; font-size: .71rem; }
   .requirements-table { font-size: .81rem; }
 }
+
+.header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 7px; }
+.account-shell { max-width: 460px; padding: 38px 0; }
+.account-form { margin-top: 16px; padding: clamp(16px, 4vw, 26px); }
+.account-form h1 { margin: 0; font-size: clamp(2rem, 8vw, 2.8rem); }
+.account-form form { display: grid; gap: 12px; margin: 16px 0; }
+.account-form .button { justify-self: start; min-height: 44px; }
+.account-error { color: #f8bead; }
+.account-notice { margin-top: 14px; padding: 14px var(--panel-gutter); border-color: #846aa0; }
+.account-notice p { margin: 4px 0 10px; color: var(--muted); }
+.account-notice > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-notice button { min-height: 44px; white-space: normal; }
+#workspace[aria-busy=true] { opacity: .55; }
+@media (max-width: 900px) {
+  .top-inner { gap: 12px; }
+  .top-inner nav { gap: 6px; }
+  .top-inner nav a, .header-actions .button { padding-inline: 8px; }
+}
+@media (max-width: 405px) {
+  .header-actions { gap: 4px; }
+  .header-actions .button { font-size: .78rem; }
+}
