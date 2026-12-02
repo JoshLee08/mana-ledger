@@ -6,7 +6,7 @@ Mana Ledger tracks your MTG Arena target decks, the cards you still need, and th
 
 ## Email account on the published website
 
-Open the website and choose **Sign in → Create an account**. Confirm your email, then sign in with your email and password. You can also request a sign-in link for an existing account. Captain America, Team Leader is your main goal; all five upgrade phases remain available.
+Open the website and choose **Sign in → Create an account**. Confirm your email, then sign in with your email and password. You can also request a sign-in link for an existing account. If confirmation fails, choose **Resend confirmation** and open only the newest email; requesting another email replaces the older link. **Forgot password** sends a recovery link to choose a new Mana Ledger password. Your email inbox password is separate from your Mana Ledger password. Captain America, Team Leader is your main goal; all five upgrade phases remain available.
 
 The public frontend uses GitHub Pages, with a separate **Mana Ledger** Supabase project (`iyxazqptysmklkfopnvz`) on the Free plan. Collegikicks' database and accounts are separate. The browser configuration in `account-config.js` contains only the project URL and public publishable key. Database ownership rules and the revision-checked save function are in `supabase/schema.sql`. Each account can read and save only its own progress.
 
@@ -53,6 +53,7 @@ Accounts and collections belong to that Python installation. The hosted ChatGPT 
 .venv/bin/python scripts/test-python-accounts.py
 node scripts/test-account-sync.cjs
 node scripts/test-supabase-sync.cjs
+node scripts/test-account-auth.cjs
 ```
 
 ## Captain America, Team Leader

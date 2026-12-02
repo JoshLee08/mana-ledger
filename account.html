@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Account · Mana Ledger</title>
-  <link rel="stylesheet" href="style.css?v=email-accounts-20261202">
-  <script defer src="account-config.js?v=email-accounts-20261202"></script>
-  <script defer src="account-sync.js?v=email-accounts-20261202"></script>
-  <script defer src="supabase-account.js?v=email-accounts-20261202"></script>
-  <script defer src="account-page.js?v=email-accounts-20261202"></script>
+  <link rel="stylesheet" href="style.css?v=signin-recovery-20261202">
+  <script defer src="account-config.js?v=signin-recovery-20261202"></script>
+  <script defer src="account-sync.js?v=signin-recovery-20261202"></script>
+  <script defer src="account-auth.js?v=signin-recovery-20261202"></script>
+  <script defer src="supabase-account.js?v=signin-recovery-20261202"></script>
+  <script defer src="account-page.js?v=signin-recovery-20261202"></script>
 </head>
 <body class="account-page">
   <main class="frame account-shell">
@@ -19,7 +20,7 @@
       <p>Keep your Captain America goal, owned cards, and wildcard log saved across visits and devices.</p>
       <p id="account-status" role="status">Checking your account…</p>
       <form id="email-form" hidden>
-        <div class="field">
+        <div class="field" id="email-field">
           <label for="email">Email</label>
           <input id="email" name="email" type="email" required maxlength="254" autocomplete="username" autocapitalize="none" spellcheck="false">
         </div>
@@ -27,11 +28,17 @@
           <label for="password">Password</label>
           <input id="password" name="password" type="password" required maxlength="256" autocomplete="current-password">
         </div>
+        <div class="field" id="password-confirm-field" hidden>
+          <label for="password-confirm">Confirm new password</label>
+          <input id="password-confirm" type="password" maxlength="256" autocomplete="new-password">
+        </div>
         <button class="button primary" id="account-submit" type="submit">Sign in</button>
       </form>
       <div id="account-modes" hidden>
         <button class="text-button" type="button" id="toggle-registration">Create an account</button>
         <button class="text-button" type="button" id="email-link">Email me a sign-in link</button>
+        <button class="text-button" type="button" id="resend-confirmation">Resend confirmation</button>
+        <button class="text-button" type="button" id="forgot-password">Forgot password</button>
       </div>
       <div id="signed-in" hidden>
         <p id="account-email"></p>

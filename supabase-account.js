@@ -1,25 +1,29 @@
 /* GitHub Pages accounts: Supabase owns authentication and private progress. */
 window.ManaAccount = (() => {
   let clientPromise;
+  let callback = {handled: false, recovery: false, error: null};
   const config = window.MANA_LEDGER_ACCOUNT_CONFIG || {};
   const configured = Boolean(config.url && config.publishableKey);
   async function client() {
     if (!configured) throw new Error('Account service is not configured.');
     if (!clientPromise) {
-      clientPromise = import('https://esm.sh/@supabase/supabase-js@2.49.8').then(({createClient}) =>
-        createClient(config.url, config.publishableKey, {
-          auth: {storageKey: 'mana-ledger-auth-v1', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true},
+      clientPromise = import('https://esm.sh/@supabase/supabase-js@2.49.8').then(async ({createClient}) => {
+        const instance = createClient(config.url, config.publishableKey, {
+          auth: {storageKey: 'mana-ledger-auth-v1', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false},
           global: {fetch: (url, options = {}) => fetch(url, {
             ...options,
             signal: options.signal || AbortSignal.timeout(12000),
             keepalive: Boolean(options.body && new TextEncoder().encode(options.body).length < 60000)
           })}
-        })
-      ).catch(error => { clientPromise = null; throw error; });
+        });
+        callback = await finishAccountCallback(instance, window.location.href, href =>
+          window.history.replaceState(window.history.state, '', href));
+        return instance;
+      }).catch(error => { clientPromise = null; throw error; });
     }
     return clientPromise;
   }
-  return {client, configured, project: config.url};
+  return {client, configured, project: config.url, get callback() { return callback; }};
 })();
 
 class SupabaseProgress extends AccountProgress {

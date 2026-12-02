@@ -1235,6 +1235,14 @@ async function initializeAccount() {
     const claimed = browserRead(legacyClaimKey);
     const progress = await accountProgress.start(claimed ? null : browserRead(storageKey));
     const account = accountProgress.account;
+    const callback = !pythonBackend && window.ManaAccount.callback;
+    if (callback?.error || callback?.recovery) {
+      const destination = new URL('account.html', window.location.href);
+      if (callback.recovery) destination.searchParams.set('recovery', '1');
+      else destination.searchParams.set('auth_error', callback.error.code || 'email_link_failed');
+      window.location.replace(destination.href);
+      return;
+    }
     if (!account && claimed) browserSaveKey = 'mana-ledger-guest-v1';
     applyAccountProgress(!account && claimed ? browserRead(browserSaveKey) : progress);
     $('account-link').textContent = account ? 'Account' : 'Sign in';
