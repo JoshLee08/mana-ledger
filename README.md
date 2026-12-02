@@ -4,9 +4,21 @@ Mana Ledger tracks your MTG Arena target decks, the cards you still need, and th
 
 [Open Mana Ledger on GitHub Pages](https://joshlee08.github.io/mana-ledger/)
 
-The public GitHub Pages site requires no ChatGPT or GitHub login. Progress saves in your browser. Use **Transfer progress → Download backup** and **Restore backup** to move your data between browsers or from the previous ChatGPT-hosted site. Browser storage is separate for each website address; progress does not transfer automatically.
+## Email account on the published website
 
-You can also download this repository as a ZIP, extract it, and open `index.html` in a modern browser. The local copy requires no build step or ChatGPT account. Card previews can load images from online card databases. Collection edits and wildcard balances are stored in your browser.
+Open the website and choose **Sign in → Create an account**. Confirm your email, then sign in with your email and password. You can also request a sign-in link for an existing account. Captain America, Team Leader is your main goal; all five upgrade phases remain available.
+
+The public frontend uses GitHub Pages, with a separate **Mana Ledger** Supabase project (`iyxazqptysmklkfopnvz`) on the Free plan. Collegikicks' database and accounts are separate. The browser configuration in `account-config.js` contains only the project URL and public publishable key. Database ownership rules and the revision-checked save function are in `supabase/schema.sql`. Each account can read and save only its own progress.
+
+Closing the site does not reset your cards, wildcard balances, log, decks, or settings. Edits save on the device immediately and sync to your account. Interrupted saves recover on the next visit, offline saves retry, and conflicting edits from another device ask which copy to keep. Signing out keeps account data in Supabase; signing back in restores it. The session persists in the browser and refreshes automatically.
+
+The initial deployment is for the project owner's personal use. Supabase's built-in sender delivers confirmation and sign-in emails only to project-team email addresses. Configure custom SMTP in **Authentication → Emails → SMTP Settings** before opening email registration to other addresses. Email confirmation remains enabled.
+
+The configured production Site URL is `https://joshlee08.github.io/mana-ledger/`. Allowed callback URLs are `https://joshlee08.github.io/mana-ledger/account.html`, `http://localhost:8000/account.html`, and `http://127.0.0.1:8000/account.html`.
+
+Progress already saved in the same browser carries over on first sign-in. To move data between browsers, from another website address, or from a Python account, use **Transfer progress → Download backup**, then **Restore backup** while signed in at the destination. Browser storage is separate for each website address.
+
+The website requires no ChatGPT or GitHub login. Guest use saves only in the browser. You can preview the published account integration locally with `python3 -m http.server 8000`; the optional Python account server below provides a separate local account system.
 
 ## Run the Python account server
 
@@ -19,11 +31,29 @@ python -m pip install -r requirements.txt
 python server.py
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000), select **Sign in**, and choose **Create an account**. Enter a username and a password of at least 12 characters. Imported decks, card counts, and wildcard balances save to that account automatically.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000), select **Sign in**, and choose **Create an account**. Enter your email and a password of at least 12 characters. Captain America, Team Leader is your main goal, with all five upgrade phases. Owned cards, imported decks, wildcard balances and their update log save to your account automatically. Existing username accounts can still sign in and add an email on the Account page without losing progress.
+
+Closing the site does not reset your progress. Each edit saves immediately on the device and syncs to your account. Interrupted saves resume on your next visit; connection failures retry automatically. Conflicting changes from another device ask which copy to keep. Your sign-in lasts up to 14 days; signing out does not delete your account data.
 
 The default database is `instance/mana-ledger.sqlite3`. Keep this file when you restart or move the server. To move data from a static copy of Mana Ledger, use **Transfer progress → Download backup** there, then sign in to the Python app and use **Restore backup**. Existing local progress at the same web address can carry over when you first sign in.
 
-For remote use, run `server:create_app()` with a production WSGI server behind HTTPS and point `MANA_LEDGER_DB` to a persistent SQLite volume. Accounts and collections belong to that Python installation. The hosted ChatGPT site has its own sign-in and storage. GitHub Pages publishes the static tracker with browser storage and no account requirement. GitHub Pages cannot run the Python server; the **Account** link is available only when using that server.
+For remote use, run `server:create_app()` with a production WSGI server behind HTTPS and point `MANA_LEDGER_DB` to a persistent SQLite volume. For example, install Gunicorn in your hosting environment and use:
+
+```sh
+gunicorn --bind "0.0.0.0:${PORT:-8000}" 'server:create_app()'
+```
+
+Set `MANA_LEDGER_DB` to the database path on the host's persistent disk. Serve the tracker and `/account` from this same backend URL so your session and progress stay together. Back up the SQLite database; an ephemeral deployment filesystem will not preserve accounts across redeploys.
+
+Accounts and collections belong to that Python installation. The hosted ChatGPT site has its own sign-in and storage. GitHub Pages uses Supabase for the published account system. The Python accounts and database are independent; use a backup to transfer progress between them.
+
+## Validation
+
+```sh
+.venv/bin/python scripts/test-python-accounts.py
+node scripts/test-account-sync.cjs
+node scripts/test-supabase-sync.cjs
+```
 
 ## Captain America, Team Leader
 

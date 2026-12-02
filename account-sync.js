@@ -17,12 +17,23 @@ function browserWrite(key, value) {
   }
 }
 
+function sameProgress(left, right) {
+  // JSON object key order can change when Flask serializes a saved snapshot.
+  const canonical = value => JSON.stringify(value, (_key, entry) =>
+    entry && typeof entry === 'object' && !Array.isArray(entry)
+      ? Object.fromEntries(Object.entries(entry).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0))
+      : entry);
+  return canonical(left) === canonical(right);
+}
+
 class AccountProgress {
   constructor(status, apply) {
     this.status = status;
     this.apply = apply;
     this.revision = 0;
+    this.stopped = false;
     this.progress = null;
+    this.submitted = null;
     this.pending = false;
     this.conflict = null;
     this.account = null;
@@ -32,7 +43,7 @@ class AccountProgress {
   }
 
   request(options) {
-    return fetch('/api/account', {...options, cache: 'no-store', signal: AbortSignal.timeout(12000)});
+    return fetch('/api/account', {...options, keepalive: Boolean(options?.body && new TextEncoder().encode(options.body).length < 60000), cache: 'no-store', signal: AbortSignal.timeout(12000)});
   }
 
   async start(browserProgress) {
@@ -45,12 +56,17 @@ class AccountProgress {
     const cached = browserRead(this.key);
     const importLegacy = Boolean(!cached && browserProgress);
     this.migrating = Boolean(cached?.migrating || importLegacy);
-    this.revision = cached?.pending ? cached.revision : remote.revision;
+    // A navigation can interrupt the response after the server committed a save.
+    // Recognize our submitted snapshot so newer local edits can resume safely.
+    const committed = cached?.pending && cached.submitted && remote.revision === cached.revision + 1
+      && sameProgress(cached.submitted, remote.progress);
+    this.revision = cached?.pending && !committed ? cached.revision : remote.revision;
+    this.submitted = committed ? null : cached?.submitted ?? null;
     this.progress = cached?.pending ? cached.progress : importLegacy ? browserProgress : remote.progress;
     this.pending = Boolean(cached?.pending || importLegacy);
-    if (this.pending && JSON.stringify(this.progress) === JSON.stringify(remote.progress)) {
+    if (this.pending && sameProgress(this.progress, remote.progress)) {
       this.accept(remote);
-    } else if ((cached?.pending && cached.revision !== remote.revision) || (importLegacy && remote.revision > 0)) {
+    } else if ((cached?.pending && this.revision !== remote.revision) || (importLegacy && remote.revision > 0)) {
       this.conflict = remote;
       this.persist();
     }
@@ -59,7 +75,7 @@ class AccountProgress {
 
   persist() {
     return browserWrite(this.key, {
-      revision: this.revision, progress: this.progress, pending: this.pending, migrating: this.migrating
+      revision: this.revision, progress: this.progress, pending: this.pending, migrating: this.migrating, submitted: this.submitted
     });
   }
 
@@ -72,6 +88,7 @@ class AccountProgress {
     this.revision = remote.revision;
     this.progress = remote.progress;
     this.pending = false;
+    this.submitted = null;
     this.conflict = null;
     this.claimBrowser();
     this.persist();
@@ -99,8 +116,14 @@ class AccountProgress {
     this.busy = true;
     const progress = this.progress;
     const writing = this.pending;
+    const previousSubmission = this.submitted;
+    if (writing) {
+      this.submitted = progress;
+      this.persist();
+    }
     let retryLatest = false;
     this.status('saving');
+    this.stopped = false;
     try {
       const response = await this.request(writing ? {
         method: 'PUT',
@@ -108,10 +131,12 @@ class AccountProgress {
         body: JSON.stringify({accountId: this.account.id, revision: this.revision, progress})
       } : undefined);
       if (response.status === 401 || response.status === 403 || response.redirected) {
+        this.stopped = true;
         this.status('reauthenticate');
         return;
       }
       if (response.status === 400) {
+        this.stopped = true;
         this.status(this.persist() ? 'invalid' : 'memory');
         return;
       }
@@ -119,7 +144,15 @@ class AccountProgress {
       const remote = await response.json();
 
       if (response.status === 409) {
-        if (JSON.stringify(progress) !== JSON.stringify(remote.progress)) {
+        if (previousSubmission && remote.revision === this.revision + 1 &&
+            sameProgress(previousSubmission, remote.progress)) {
+          this.revision = remote.revision;
+          this.submitted = null;
+          this.persist();
+          retryLatest = true;
+          return;
+        }
+        if (!sameProgress(progress, remote.progress)) {
           this.conflict = remote;
           this.status('conflict');
           return;
@@ -142,6 +175,7 @@ class AccountProgress {
       }
 
       if (writing) {
+        this.submitted = null;
         this.revision = remote.revision;
         this.pending = this.progress !== progress;
         this.claimBrowser();
@@ -154,6 +188,7 @@ class AccountProgress {
     } finally {
       this.busy = false;
       if (retryLatest) this.schedule(0);
+      else if (this.pending && !this.conflict && !this.stopped) this.schedule(15000);
     }
   }
 

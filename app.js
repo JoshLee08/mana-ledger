@@ -14,12 +14,14 @@ const defaults = {
   deck: 'avengers', phase: 0, decks: [], rarities: {},
   collection: {...phaseOneCollection, ...phaseTwoCollection},
   phaseOneSnapshotApplied: true, phaseTwoSnapshotApplied: true,
-  wallet: blankCounts(), panels: {},
+  wallet: blankCounts(), walletHistory: [], panels: {},
   settings: {mode: 'deck', goalCount: 13, goalRarity: 'uncommon', gold: 0, daily: 1175, free: 2, cost: 1000, uncommonTrack: 0, rareTrack: 0, rareCycle: 0, goldenTrack: 0, eligible: true}
 };
 const state = structuredClone(defaults);
-const backendAvailable = Boolean(document.querySelector('meta[name="mana-ledger-backend"]'));
-const accountProgress = backendAvailable ? new AccountProgress(showSyncStatus, applyAccountProgress) : null;
+const pythonBackend = Boolean(document.querySelector('meta[name="mana-ledger-backend"]'));
+const backendAvailable = pythonBackend || window.ManaAccount?.configured;
+const accountProgress = pythonBackend ? new AccountProgress(showSyncStatus, applyAccountProgress)
+  : backendAvailable ? new SupabaseProgress(showSyncStatus, applyAccountProgress) : null;
 let browserSaveKey = storageKey;
 if (backendAvailable) $('workspace').inert = true;
 
@@ -350,7 +352,7 @@ window.addEventListener('scroll', () => {
 header.addEventListener('focusin', revealHeader);
 
 const views = {
-  cards: ['Choose your target deck.', 'Pick a deck and upgrade phase, then mark the cards you own or still need.'],
+  cards: ['Build your Captain America deck.', 'Your main goal: Captain America, Team Leader. Track your upgrade phases and the cards you own.'],
   priority: ['Priority Tracker', 'Find your next Captain America craft. Missing cards used in all five phases come first.'],
   forecast: ['Plan your resources.', 'Enter your wildcards and gold to see what your target deck still needs.']
 };
@@ -717,13 +719,14 @@ function cardSourcesLabel(card, sources, selectedSource) {
 }
 
 function renderDeck() {
-  updateDeckPicker([baseDeck, ...state.decks].map(deck => ({value: deck.id, label: deck.name})), activeDeck().id);
+  updateDeckPicker([baseDeck, ...state.decks].map(deck => ({value: deck.id, label: deck.name + (deck.id === baseDeck.id ? ' · Main goal' : '')})), activeDeck().id);
+  $('view-main-goal').hidden = activeDeck().id === baseDeck.id;
   $('phase-field').hidden = activeDeck().id !== baseDeck.id;
   $('deck-field').parentElement.classList.toggle('single-picker', $('phase-field').hidden);
   updatePhasePicker(phaseChoices, state.phase);
   populateSourceFilter(activeCards());
   selectedPhaseOption.textContent = 'Selected phase · ' + (state.phase + 1);
-  $('deck-description').textContent = activeDeck().id === baseDeck.id ? 'Captain America upgrade plan · Brawl' : 'Imported Arena deck list';
+  $('deck-description').textContent = activeDeck().id === baseDeck.id ? 'Main goal · Captain America upgrade plan · Brawl' : 'Imported Arena deck list';
   $('resource-deck').textContent = activeDeck().name;
   $('resource-phase').textContent = activeDeck().id === baseDeck.id ? phaseNames[state.phase] : '';
   $('resource-phase').hidden = !$('resource-phase').textContent;
@@ -750,6 +753,14 @@ const updateDeckPicker = createPicker('deck', value => {
   refresh();
 });
 const updatePhasePicker = createPicker('phase', selectPhase);
+$('view-main-goal').addEventListener('click', () => {
+  state.deck = baseDeck.id;
+  state.settings.mode = 'deck';
+  syncResourceInputs();
+  resetFilters();
+  save();
+  refresh();
+});
 
 function editCard(card, focusRarity = false, collection = activeCollection()) {
   const status = element('select');
@@ -972,8 +983,16 @@ for (const rarity of rarities) {
   input.max = '9999';
   input.inputMode = 'numeric';
   input.setAttribute('aria-label', rarityNames[rarity] + ' wildcards in wallet');
+  let editEntry = null;
+  let beforeEdit = state.wallet[rarity];
+  input.addEventListener('focus', () => { beforeEdit = state.wallet[rarity]; editEntry = null; });
   input.addEventListener('input', () => {
     state.wallet[rarity] = integer(input.value, 9999);
+    if (editEntry) state.walletHistory = state.walletHistory.filter(entry => entry !== editEntry);
+    editEntry = state.wallet[rarity] === beforeEdit ? null : {
+      at: new Date().toISOString(), rarity, before: beforeEdit, after: state.wallet[rarity]
+    };
+    if (editEntry) state.walletHistory = [editEntry, ...state.walletHistory].slice(0, 1000);
     save();
     renderResources();
     renderPhaseOverview();
@@ -1035,6 +1054,13 @@ $('forecast-preset').addEventListener('change', event => {
 });
 
 function renderResources() {
+  const history = state.walletHistory.slice(0, 20).map(entry => {
+    const date = new Date(entry.at);
+    const when = Number.isNaN(date.getTime()) ? entry.at : date.toLocaleString();
+    return element('li', '', when + ' · ' + rarityNames[entry.rarity] + ': ' + entry.before + ' → ' + entry.after);
+  });
+  $('wildcard-log').replaceChildren(...history);
+  $('wildcard-log-empty').hidden = history.length > 0;
   const counts = tally(activeCards(), activeCollection(), state.rarities);
   const walletDeficits = shortfalls(counts.required, state.wallet);
   for (const [rarity, {required, needed}] of walletRows) {
@@ -1123,8 +1149,12 @@ function validateProgress(backup) {
   }
   if (['custom', ...Object.keys(forecastPresets)].includes(data.settings.routine)) settings.routine = data.settings.routine;
   if (validInteger(data.settings.customDaily, 0, 99999999)) settings.customDaily = data.settings.customDaily;
+  const walletHistory = data.walletHistory ?? [];
+  if (!Array.isArray(walletHistory) || walletHistory.length > 1000 || walletHistory.some(entry =>
+    !entry || !rarities.includes(entry.rarity) || typeof entry.at !== 'string' || entry.at.length > 40 ||
+    !validInteger(entry.before, 0, 9999) || !validInteger(entry.after, 0, 9999))) throw new Error();
   const panels = map(data.panels ?? {}, (_, value) => typeof value === 'boolean');
-  return {deck: data.deck, phase: data.phase, decks, collection, rarities: rarityOverrides, wallet, settings, panels,
+  return {deck: data.deck, phase: data.phase, decks, collection, rarities: rarityOverrides, wallet, walletHistory, settings, panels,
     phaseOneSnapshotApplied: true, phaseTwoSnapshotApplied: true};
 }
 
@@ -1212,7 +1242,7 @@ async function initializeAccount() {
     $('sync-account').textContent = 'Sync now';
     if (account) {
       if (accountProgress.conflict) showSyncStatus('conflict');
-      else if (accountProgress.pending) accountProgress.queue(state);
+      else if (accountProgress.pending || !accountProgress.revision) accountProgress.queue(state);
       else showSyncStatus(accountProgress.revision ? 'saved' : 'ready');
     } else {
       $('save-status').textContent = 'Progress is saved in this browser. Sign in to sync it.';
@@ -1228,7 +1258,7 @@ async function initializeAccount() {
 }
 
 if (backendAvailable) {
-  $('account-link').href = '/account';
+  $('account-link').href = pythonBackend ? '/account' : 'account.html';
   $('account-link').hidden = false;
   $('workspace').setAttribute('aria-busy', 'true');
   $('sync-account').addEventListener('click', () => {
@@ -1240,7 +1270,9 @@ if (backendAvailable) {
     accountProgress.progress = structuredClone(state);
     accountProgress.resolve(true);
   });
-  window.addEventListener('online', () => accountProgress.sync());
+  window.addEventListener('online', () => accountProgress.sync(true));
+  window.addEventListener('pagehide', () => accountProgress.sync());
+  document.addEventListener('visibilitychange', () => accountProgress.sync(!document.hidden));
   initializeAccount();
 } else {
   refresh();

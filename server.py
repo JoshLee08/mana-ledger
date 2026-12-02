@@ -1,5 +1,7 @@
 """Mana Ledger's optional Flask and SQLite backend."""
 
+from contextlib import closing
+
 import hmac
 import json
 import os
@@ -13,14 +15,16 @@ from flask import Flask, abort, g, jsonify, redirect, render_template, request, 
 from werkzeug.security import check_password_hash, generate_password_hash
 
 ROOT = Path(__file__).resolve().parent
+EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+", re.ASCII)
 USERNAME = re.compile(r"[a-z0-9][a-z0-9_.-]{2,31}")
 RARITIES = ("common", "uncommon", "rare", "mythic")
-ASSETS = {"app.js", "account-sync.js", "arena-sources.js", "decks.js", "hero.webp", "model.js", "style.css"}
+ASSETS = {"app.js", "account-sync.js", "account-config.js", "supabase-account.js", "arena-sources.js", "decks.js", "hero.webp", "model.js", "style.css"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY,
     username TEXT UNIQUE NOT NULL,
-    password_hash TEXT NOT NULL
+    password_hash TEXT NOT NULL,
+    email TEXT
 );
 CREATE TABLE IF NOT EXISTS progress (
     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
@@ -41,11 +45,23 @@ def valid_int(value, maximum):
     return type(value) is int and 0 <= value <= maximum
 
 
+def valid_email(value):
+    return len(value) <= 254 and value.isascii() and EMAIL.fullmatch(value) is not None
+
+
 def valid_progress(data):
     if not isinstance(data, dict) or not valid_int(data.get("phase"), 4):
         return False
     decks = data.get("decks")
     if not isinstance(decks, list):
+        return False
+    history = data.get("walletHistory", [])
+    if not isinstance(history, list) or len(history) > 1000 or any(
+        not isinstance(entry, dict) or entry.get("rarity") not in RARITIES
+        or not valid_int(entry.get("before"), 9999) or not valid_int(entry.get("after"), 9999)
+        or not isinstance(entry.get("at"), str) or len(entry["at"]) > 40
+        for entry in history
+    ):
         return False
     # A deck exported by the app has exactly one list, plus a unique ID and title.
     ids = {"avengers"}
@@ -84,8 +100,12 @@ def create_app(database=None, secure_cookie=True):
     db_path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     db_path.touch(mode=0o600, exist_ok=True)
     # Keep the signing key stable across restarts and processes using this database.
-    with sqlite3.connect(db_path) as connection:
+    with closing(sqlite3.connect(db_path)) as connection, connection:
         connection.executescript(SCHEMA)
+        # Upgrade existing username accounts without changing IDs or saved progress.
+        if "email" not in {row[1] for row in connection.execute("PRAGMA table_info(users)")}:
+            connection.execute("ALTER TABLE users ADD COLUMN email TEXT")
+        connection.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email COLLATE NOCASE)")
         connection.execute(
             "INSERT OR IGNORE INTO server_settings VALUES ('session_secret', ?)", (secrets.token_hex(32),)
         )
@@ -112,7 +132,7 @@ def create_app(database=None, secure_cookie=True):
 
     def current_user():
         return database_connection().execute(
-            "SELECT id, username FROM users WHERE id = ?", (session.get("user_id"),)
+            "SELECT id, username, email FROM users WHERE id = ?", (session.get("user_id"),)
         ).fetchone()
 
     def csrf_token():
@@ -167,10 +187,26 @@ def create_app(database=None, secure_cookie=True):
             if not allowed_attempt():
                 return render_template("account.html", user=user, mode=mode, csrf=csrf_token(),
                                        error="Too many attempts. Try again in a few minutes."), 429
-            username = request.form.get("username", "").strip().lower()
+            email = request.form.get("email", "").strip().lower()
+            username = email or request.form.get("username", "").strip().lower()
             password = request.form.get("password", "")
-            if not USERNAME.fullmatch(username) or len(password) > 256 or not password:
-                error = "Use a valid username and password."
+            if user:
+                row = database_connection().execute("SELECT password_hash FROM users WHERE id = ?", (user["id"],)).fetchone()
+                if not valid_email(email) or not 1 <= len(password) <= 256 or not check_password_hash(row["password_hash"], password):
+                    error = "Enter a valid email and your current password."
+                else:
+                    db = database_connection()
+                    try:
+                        with db:
+                            db.execute("UPDATE users SET email = ? WHERE id = ?", (email, user["id"]))
+                        return redirect(url_for("account"))
+                    except sqlite3.IntegrityError:
+                        error = "That email is already in use."
+                return render_template("account.html", user=user, mode=mode, csrf=csrf_token(), error=error)
+            if len(password) > 256 or not password or not (valid_email(username) or USERNAME.fullmatch(username)):
+                error = "Use a valid email and password."
+            elif mode == "register" and not valid_email(email):
+                error = "Enter a valid email address."
             elif mode == "register":
                 if len(password) < 12:
                     error = "Use a password with at least 12 characters."
@@ -179,15 +215,15 @@ def create_app(database=None, secure_cookie=True):
                     password_hash = generate_password_hash(password)
                     try:
                         with db:
-                            user_id = db.execute("INSERT INTO users (username, password_hash) VALUES (?, ?)",
-                                                 (username, password_hash)).lastrowid
+                            user_id = db.execute("INSERT INTO users (username, password_hash, email) VALUES (?, ?, ?)",
+                                                 (email, password_hash, email)).lastrowid
                     except sqlite3.IntegrityError:
-                        error = "That username is already in use."
+                        error = "That email is already in use. Sign in instead."
             else:
-                row = database_connection().execute("SELECT id, password_hash FROM users WHERE username = ?",
-                                                     (username,)).fetchone()
+                row = database_connection().execute("SELECT id, password_hash FROM users WHERE email = ? COLLATE NOCASE OR username = ?",
+                                                     (username, username)).fetchone()
                 if not check_password_hash(row["password_hash"] if row else dummy_hash, password) or not row:
-                    error = "Username or password is incorrect."
+                    error = "Email or password is incorrect."
                 else:
                     user_id = row["id"]
             if not error:
@@ -220,7 +256,7 @@ def create_app(database=None, secure_cookie=True):
         # Use an origin-local account ID and the signed server session for authorization.
         account_id = str(user_id)
         if request.method == "GET":
-            return jsonify(account={"id": account_id, "name": user["username"]}, **saved_progress(user_id))
+            return jsonify(account={"id": account_id, "name": user["email"] or user["username"], "email": user["email"]}, **saved_progress(user_id))
         if (request.headers.get("X-Mana-Ledger-Sync") != "1" or not request.is_json
                 or request.headers.get("Sec-Fetch-Site") == "cross-site"):
             return jsonify(error="Invalid save request."), 403
@@ -235,7 +271,7 @@ def create_app(database=None, secure_cookie=True):
         revision = body["revision"]
         data = body["progress"]
         fields = ("deck", "phase", "decks", "collection", "rarities", "wallet", "settings", "panels",
-                  "phaseOneSnapshotApplied", "phaseTwoSnapshotApplied")
+                  "phaseOneSnapshotApplied", "phaseTwoSnapshotApplied", "walletHistory")
         try:
             snapshot = json.dumps({key: data[key] for key in fields if key in data},
                                   ensure_ascii=True, allow_nan=False, separators=(",", ":"))

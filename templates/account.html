@@ -12,21 +12,33 @@
     <section class="panel account-form">
       {% if user %}
         <h1>Account</h1>
-        <p>Signed in as <strong>{{ user["username"] }}</strong>.</p>
+        <p>Signed in as <strong>{{ user["email"] or user["username"] }}</strong>.</p>
+        {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
+        {% if not user["email"] %}
+        <p>Add an email to sign in with it and keep all your existing progress.</p>
+        <form method="post">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" required maxlength="254" autocomplete="email"></div>
+          <div class="field"><label for="password">Current password</label><input id="password" type="password" name="password" required maxlength="256" autocomplete="current-password"></div>
+          <button type="submit" class="button primary">Add email</button>
+        </form>
+        {% endif %}
+        <p>Your cards, wildcard log, and Captain America goal stay saved when you leave or sign out.</p>
         <form method="post" action="{{ url_for('sign_out') }}">
           <input type="hidden" name="csrf" value="{{ csrf }}">
           <button type="submit" class="button secondary">Sign out</button>
         </form>
       {% else %}
         <h1>{{ 'Create account' if mode == 'register' else 'Sign in' }}</h1>
-        <p>Save your decks, card counts, and wildcards to this Mana Ledger server.</p>
+        <p>Sign in with your email and password to save your owned cards, wildcard log, and Captain America goal across visits and devices.</p>
         {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
         <form method="post">
           <input type="hidden" name="csrf" value="{{ csrf }}">
           <div class="field">
-            <label for="username">Username</label>
-            <input id="username" name="username" required minlength="3" maxlength="32" autocomplete="username"
-                   pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{2,31}" spellcheck="false">
+            <label for="email">{{ 'Email' if mode == 'register' else 'Email or existing username' }}</label>
+            <input id="email" name="email" required maxlength="254" autocomplete="username"
+                   type="{{ 'email' if mode == 'register' else 'text' }}" spellcheck="false" autocapitalize="none"
+                   value="{{ request.form.get('email', '') }}">
           </div>
           <div class="field">
             <label for="password">Password</label>

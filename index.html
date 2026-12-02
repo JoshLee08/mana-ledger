@@ -6,12 +6,14 @@
 <meta name="description" content="Track your Magic: The Gathering Arena deck, wildcards, and crafting goals.">
 <meta name="theme-color" content="#100e17">
 <title>Mana Ledger — Arena deck tracker</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=email-accounts-20261202">
 <script defer src="decks.js"></script>
 <script defer src="model.js"></script>
 <script defer src="arena-sources.js"></script>
-<script defer src="account-sync.js"></script>
-<script defer src="app.js"></script>
+<script defer src="account-config.js?v=email-accounts-20261202"></script>
+<script defer src="account-sync.js?v=email-accounts-20261202"></script>
+<script defer src="supabase-account.js?v=email-accounts-20261202"></script>
+<script defer src="app.js?v=email-accounts-20261202"></script>
 </head>
 <body>
 <header class="top" id="site-header"><div class="frame top-inner">
@@ -34,11 +36,12 @@
   </aside>
   <div id="workspace">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy"><h1 id="hero-title" tabindex="-1">Choose your target deck.</h1>
-    <p id="hero-description">Pick a deck and upgrade phase, then mark the cards you own or still need.</p></div>
+    <div class="hero-copy"><h1 id="hero-title" tabindex="-1">Build your Captain America deck.</h1>
+    <p id="hero-description">Your main goal: Captain America, Team Leader. Track your upgrade phases and the cards you own.</p></div>
   </section>
   <section class="deck-view" id="cards" aria-label="Target deck">
     <div class="panel target-panel">
+      <p class="main-goal"><strong>Main goal</strong> · Captain America, Team Leader <button type="button" class="text-button" id="view-main-goal" hidden>Return to main goal</button></p>
       <div class="deck-head">
         <div class="field picker" id="deck-field">
           <span class="picker-label" id="deck-label">Target deck</span>
@@ -123,6 +126,12 @@
           </table>
           <p class="muted small" id="shortfall-note"></p>
           <a href="#cards" id="review-collection">Review deck cards</a>
+          <details class="disclosure" data-panel="wildcard-log">
+            <summary>Wildcard log</summary>
+            <p class="muted small" id="wildcard-log-empty">Balance updates will appear here and save with your progress.</p>
+            <ol id="wildcard-log" class="small"></ol>
+            <p class="muted small">Shows the latest 20 updates. Backups include up to 1,000.</p>
+          </details>
         </section>
       </div>
       <section class="panel forecast" aria-labelledby="forecast-title">
