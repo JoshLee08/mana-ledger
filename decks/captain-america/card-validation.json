@@ -1,0 +1,2620 @@
+{
+  "checkedOn": "2026-12-04",
+  "source": "Scryfall API; lowest rarity among Arena-available Brawl-legal printings",
+  "cards": {
+    "Abrade": {
+      "name": "Abrade",
+      "arenaId": 87279,
+      "set": "lci",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{1}{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Choose one —\n• Abrade deals 3 damage to target creature.\n• Destroy target artifact.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/lci/131/abrade?utm_source=api"
+    },
+    "Adarkar Wastes": {
+      "name": "Adarkar Wastes",
+      "arenaId": 82295,
+      "set": "dmu",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}.\n{T}: Add {W} or {U}. This land deals 1 damage to you.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/dmu/243/adarkar-wastes?utm_source=api"
+    },
+    "Agent Phil Coulson": {
+      "name": "Agent Phil Coulson",
+      "arenaId": 104895,
+      "set": "msh",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Spy Hero",
+      "oracleText": "Vigilance\n{T}: Put a +1/+1 counter on each other Hero you control.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/4/agent-phil-coulson?utm_source=api"
+    },
+    "Akroma's Will": {
+      "name": "Akroma's Will",
+      "arenaId": 102753,
+      "set": "soa",
+      "rarity": "mythic",
+      "manaValue": 4.0,
+      "manaCost": "{3}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Creatures you control gain flying, vigilance, and double strike until end of turn.\n• Creatures you control gain lifelink, indestructible, and protection from each color until end of turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/soa/1/akromas-will?utm_source=api"
+    },
+    "Arachne, Psionic Weaver": {
+      "name": "Arachne, Psionic Weaver",
+      "arenaId": 97816,
+      "set": "spm",
+      "rarity": "rare",
+      "manaValue": 3.0,
+      "manaCost": "{2}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Spider Human Hero",
+      "oracleText": "Web-slinging {W} (You may cast this spell for {W} if you also return a tapped creature you control to its owner's hand.)\nAs Arachne enters, look at an opponent's hand, then choose a card type other than creature.\nSpells of the chosen type cost {1} more to cast.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/spm/2/arachne-psionic-weaver?utm_source=api"
+    },
+    "Araña, Heart of the Spider": {
+      "name": "Araña, Heart of the Spider",
+      "arenaId": 97941,
+      "set": "spm",
+      "rarity": "rare",
+      "manaValue": 3.0,
+      "manaCost": "{1}{R}{W}",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Spider Human Hero",
+      "oracleText": "Whenever you attack, put a +1/+1 counter on target attacking creature.\nWhenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn. (Equipment, Auras you control, and counters are modifications.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/spm/123/ara%C3%B1a-heart-of-the-spider?utm_source=api"
+    },
+    "Arcane Signet": {
+      "name": "Arcane Signet",
+      "arenaId": 70464,
+      "set": "eld",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "oracleText": "{T}: Add one mana of any color in your commander's color identity.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/eld/331/arcane-signet?utm_source=api"
+    },
+    "Arid Mesa": {
+      "name": "Arid Mesa",
+      "arenaId": 77054,
+      "set": "mh2",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/mh2/244/arid-mesa?utm_source=api"
+    },
+    "Ash Barrens": {
+      "name": "Ash Barrens",
+      "arenaId": 92944,
+      "set": "j25",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}.\nBasic landcycling {1} ({1}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/j25/154/ash-barrens?utm_source=api"
+    },
+    "Avengers Assemble!": {
+      "name": "Avengers Assemble!",
+      "arenaId": 104897,
+      "set": "msh",
+      "rarity": "mythic",
+      "manaValue": 5.0,
+      "manaCost": "{4}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "oracleText": "Flash\nHeroes you control get +2/+2.\nAt the beginning of each end step, if you attacked with a Hero this turn or a Hero entered the battlefield under your control this turn, draw a card.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/6/avengers-assemble!?utm_source=api"
+    },
+    "Avengers Tower": {
+      "name": "Avengers Tower",
+      "arenaId": 105156,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a Hero spell or to activate an ability of a Hero source.\n{4}, {T}: Look at the top three cards of your library. You may reveal a Hero card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/260/avengers-tower?utm_source=api"
+    },
+    "Barkform Harvester": {
+      "name": "Barkform Harvester",
+      "arenaId": 91779,
+      "set": "blb",
+      "rarity": "common",
+      "manaValue": 3.0,
+      "manaCost": "{3}",
+      "colorIdentity": [],
+      "typeLine": "Artifact Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\nReach\n{2}: Put target card from your graveyard on the bottom of your library.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/blb/243/barkform-harvester?utm_source=api"
+    },
+    "Battlefield Forge": {
+      "name": "Battlefield Forge",
+      "arenaId": 82744,
+      "set": "bro",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}.\n{T}: Add {R} or {W}. This land deals 1 damage to you.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/bro/257/battlefield-forge?utm_source=api"
+    },
+    "Bloodline Pretender": {
+      "name": "Bloodline Pretender",
+      "arenaId": 75282,
+      "set": "khm",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{3}",
+      "colorIdentity": [],
+      "typeLine": "Artifact Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\nAs this creature enters, choose a creature type.\nWhenever another creature you control of the chosen type enters, put a +1/+1 counter on this creature.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/khm/235/bloodline-pretender?utm_source=api"
+    },
+    "Boros Charm": {
+      "name": "Boros Charm",
+      "arenaId": 94149,
+      "set": "fdn",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{R}{W}",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Choose one —\n• Boros Charm deals 4 damage to target player or planeswalker.\n• Permanents you control gain indestructible until end of turn.\n• Target creature gains double strike until end of turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fdn/721/boros-charm?utm_source=api"
+    },
+    "Boros Signet": {
+      "name": "Boros Signet",
+      "arenaId": null,
+      "set": "aa1",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Artifact",
+      "oracleText": "{1}, {T}: Add {R}{W}.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/aa1/2/boros-signet?utm_source=api"
+    },
+    "Brave Brawler": {
+      "name": "Brave Brawler",
+      "arenaId": 104899,
+      "set": "msh",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Warrior Hero",
+      "oracleText": "Lifelink\nPower-up — {4}{W}: Put two +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/8/brave-brawler?utm_source=api"
+    },
+    "Bucky Barnes, Eager Ally": {
+      "name": "Bucky Barnes, Eager Ally",
+      "arenaId": 105596,
+      "set": "msc",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Soldier Hero",
+      "oracleText": "Vigilance\nWhen Bucky Barnes dies, look at the top four cards of your library. You may reveal an Equipment, Hero, or Soldier card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/586/bucky-barnes-eager-ally?utm_source=api"
+    },
+    "Captain America, Living Legend": {
+      "name": "Captain America, Living Legend",
+      "arenaId": 105105,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{1}{W}{U}",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Soldier Hero",
+      "oracleText": "Vigilance\nWhenever a creature you control becomes tapped during your turn, if it's the first time that creature has become tapped this turn, untap it.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/210/captain-america-living-legend?utm_source=api"
+    },
+    "Captain America, Super-Soldier": {
+      "name": "Captain America, Super-Soldier",
+      "arenaId": 104900,
+      "set": "msh",
+      "rarity": "mythic",
+      "manaValue": 3.0,
+      "manaCost": "{1}{W}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Soldier Hero",
+      "oracleText": "First strike\nCaptain America enters with a shield counter on him. (If he would be dealt damage or destroyed, remove a shield counter from him instead.)\nAs long as Captain America has a shield counter on him, you and other Heroes you control have hexproof.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/9/captain-america-super-soldier?utm_source=api"
+    },
+    "Captain America, Team Leader": {
+      "name": "Captain America, Team Leader",
+      "arenaId": 105387,
+      "set": "msc",
+      "rarity": "mythic",
+      "manaValue": 3.0,
+      "manaCost": "{R}{W}{U}",
+      "colorIdentity": [
+        "R",
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Soldier Hero",
+      "oracleText": "Whenever another Hero you control enters, it gains vigilance and haste until end of turn. Put a +1/+1 counter on that Hero and a +1/+1 counter on Captain America.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/5/captain-america-team-leader?utm_source=api"
+    },
+    "Captain America, Unbowed": {
+      "name": "Captain America, Unbowed",
+      "arenaId": 105522,
+      "set": "msc",
+      "rarity": "rare",
+      "manaValue": 4.0,
+      "manaCost": "{3}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Soldier Hero",
+      "oracleText": "Flash\nWhen Captain America enters, Soldiers and Heroes you control gain indestructible until end of turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/505/captain-america-unbowed?utm_source=api"
+    },
+    "Captain America, Wings of Freedom": {
+      "name": "Captain America, Wings of Freedom",
+      "arenaId": 104901,
+      "set": "msh",
+      "rarity": "rare",
+      "manaValue": 3.0,
+      "manaCost": "{2}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Soldier Hero",
+      "oracleText": "Flying, first strike, ward {1}\nWhenever Captain America attacks, each other Hero you control gets +X/+X until end of turn, where X is Captain America's toughness.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/10/captain-america-wings-of-freedom?utm_source=api"
+    },
+    "Cavern of Souls": {
+      "name": "Cavern of Souls",
+      "arenaId": 87435,
+      "set": "lci",
+      "rarity": "mythic",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/lci/269/cavern-of-souls?utm_source=api"
+    },
+    "Changeling Wayfinder": {
+      "name": "Changeling Wayfinder",
+      "arenaId": 98316,
+      "set": "ecl",
+      "rarity": "common",
+      "manaValue": 3.0,
+      "manaCost": "{3}",
+      "colorIdentity": [],
+      "typeLine": "Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\nWhen this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/ecl/1/changeling-wayfinder?utm_source=api"
+    },
+    "Chart a Course": {
+      "name": "Chart a Course",
+      "arenaId": 94014,
+      "set": "fdn",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{1}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "oracleText": "Draw two cards. Then discard a card unless you attacked this turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fdn/586/chart-a-course?utm_source=api"
+    },
+    "Clifftop Retreat": {
+      "name": "Clifftop Retreat",
+      "arenaId": 67582,
+      "set": "dom",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped unless you control a Mountain or a Plains.\n{T}: Add {R} or {W}.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/dom/239/clifftop-retreat?utm_source=api"
+    },
+    "Command Tower": {
+      "name": "Command Tower",
+      "arenaId": null,
+      "set": "frc",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}: Add one mana of any color in your commander's color identity.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/frc/22/command-tower?utm_source=api"
+    },
+    "Cosmic Cube": {
+      "name": "Cosmic Cube",
+      "arenaId": 105141,
+      "set": "msh",
+      "rarity": "mythic",
+      "manaValue": 5.0,
+      "manaCost": "{5}",
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "oracleText": "Ward {2}\nWhenever you attack, look at the top six cards of your library. You may cast a spell from among them with mana value less than or equal to the greatest power among attacking creatures you control without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/245/cosmic-cube?utm_source=api"
+    },
+    "Counterspell": {
+      "name": "Counterspell",
+      "arenaId": 96233,
+      "set": "fca",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{U}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Counter target spell.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fca/4/counterspell?utm_source=api"
+    },
+    "Crib Swap": {
+      "name": "Crib Swap",
+      "arenaId": 98327,
+      "set": "ecl",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{2}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Kindred Instant — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\nExile target creature. Its controller creates a 1/1 colorless Shapeshifter creature token with changeling.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/ecl/11/crib-swap?utm_source=api"
+    },
+    "Destroy Evil": {
+      "name": "Destroy Evil",
+      "arenaId": 93478,
+      "set": "j25",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Choose one —\n• Destroy target creature with toughness 4 or greater.\n• Destroy target enchantment.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/j25/189/destroy-evil?utm_source=api"
+    },
+    "Director Nick Fury": {
+      "name": "Director Nick Fury",
+      "arenaId": 105463,
+      "set": "msc",
+      "rarity": "mythic",
+      "manaValue": 3.0,
+      "manaCost": "{U}{R}{W}",
+      "colorIdentity": [
+        "R",
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Spy Hero",
+      "oracleText": "Hero spells you cast cost {1} less to cast.\nWhenever you attack, look at the top four cards of your library. You may reveal a Hero card from among them and put that card into your hand. Put the rest on the bottom of your library in a random order.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/81/director-nick-fury?utm_source=api"
+    },
+    "Dovin's Veto": {
+      "name": "Dovin's Veto",
+      "arenaId": 69643,
+      "set": "war",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{W}{U}",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "This spell can't be countered.\nCounter target noncreature spell.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/war/193/dovins-veto?utm_source=api"
+    },
+    "Echo, Perceptive Prodigy": {
+      "name": "Echo, Perceptive Prodigy",
+      "arenaId": 104945,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{2}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Human Hero",
+      "oracleText": "Vigilance\n{1}, {T}: Copy target activated or triggered ability you control from a creature source. You may choose new targets for the copy. (Mana abilities can't be targeted.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/51/echo-perceptive-prodigy?utm_source=api"
+    },
+    "Eiganjo, Seat of the Empire": {
+      "name": "Eiganjo, Seat of the Empire",
+      "arenaId": 79708,
+      "set": "neo",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Land",
+      "oracleText": "{T}: Add {W}.\nChannel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/neo/268/eiganjo-seat-of-the-empire?utm_source=api"
+    },
+    "Escape Tunnel": {
+      "name": "Escape Tunnel",
+      "arenaId": 100641,
+      "set": "tmt",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\n{T}, Sacrifice this land: Target creature with power 2 or less can't be blocked this turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/tmt/184/escape-tunnel?utm_source=api"
+    },
+    "Esper Sentinel": {
+      "name": "Esper Sentinel",
+      "arenaId": 75964,
+      "set": "j21",
+      "rarity": "rare",
+      "manaValue": 1.0,
+      "manaCost": "{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Artifact Creature — Human Soldier",
+      "oracleText": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/j21/75/esper-sentinel?utm_source=api"
+    },
+    "Evolving Wilds": {
+      "name": "Evolving Wilds",
+      "arenaId": 98586,
+      "set": "ecl",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/ecl/264/evolving-wilds?utm_source=api"
+    },
+    "Expressive Iteration": {
+      "name": "Expressive Iteration",
+      "arenaId": 76594,
+      "set": "stx",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{U}{R}",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "oracleText": "Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/stx/186/expressive-iteration?utm_source=api"
+    },
+    "Faceless Agent": {
+      "name": "Faceless Agent",
+      "arenaId": 79359,
+      "set": "j21",
+      "rarity": "common",
+      "manaValue": 3.0,
+      "manaCost": "{3}",
+      "colorIdentity": [],
+      "typeLine": "Creature — Shapeshifter",
+      "oracleText": "Changeling\nWhen this creature enters, seek a creature card of the most prevalent creature type in your library. (To seek a card, put one at random from your library into your hand.)",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/j21/1/faceless-agent?utm_source=api"
+    },
+    "Flock Impostor": {
+      "name": "Flock Impostor",
+      "arenaId": 98333,
+      "set": "ecl",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{2}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\nFlash\nFlying\nWhen this creature enters, return up to one other target creature you control to its owner's hand.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/ecl/16/flock-impostor?utm_source=api"
+    },
+    "Flooded Strand": {
+      "name": "Flooded Strand",
+      "arenaId": 91071,
+      "set": "mh3",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/mh3/220/flooded-strand?utm_source=api"
+    },
+    "Get Lost": {
+      "name": "Get Lost",
+      "arenaId": 87145,
+      "set": "lci",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Destroy target creature, enchantment, or planeswalker. Its controller creates two Map tokens. (They're artifacts with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/lci/14/get-lost?utm_source=api"
+    },
+    "Glacial Fortress": {
+      "name": "Glacial Fortress",
+      "arenaId": 66489,
+      "set": "xln",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped unless you control a Plains or an Island.\n{T}: Add {W} or {U}.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/xln/255/glacial-fortress?utm_source=api"
+    },
+    "Gods Willing": {
+      "name": "Gods Willing",
+      "arenaId": 69804,
+      "set": "m20",
+      "rarity": "uncommon",
+      "manaValue": 1.0,
+      "manaCost": "{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Target creature you control gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)\nScry 1.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/m20/19/gods-willing?utm_source=api"
+    },
+    "Gwen Stacy": {
+      "name": "Gwen Stacy // Ghost-Spider",
+      "arenaId": 97895,
+      "set": "spm",
+      "rarity": "mythic",
+      "manaValue": 2.0,
+      "manaCost": "{1}{R}",
+      "colorIdentity": [
+        "R",
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Performer Hero // Legendary Creature — Spider Human Hero",
+      "oracleText": "When Gwen Stacy enters, exile the top card of your library. You may play that card for as long as you control this creature.\n{2}{U}{R}{W}: Transform Gwen Stacy. Activate only as a sorcery.\nFlying, vigilance, haste\nWhenever you play a land from exile or cast a spell from exile, put a +1/+1 counter on Ghost-Spider.\nRemove two counters from Ghost-Spider: Exile the top card of your library. You may play that card this turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/spm/78/gwen-stacy-ghost-spider?utm_source=api"
+    },
+    "Hallowed Fountain": {
+      "name": "Hallowed Fountain",
+      "arenaId": null,
+      "set": "trk",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Land — Plains Island",
+      "oracleText": "({T}: Add {W} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/trk/286/hallowed-fountain?utm_source=api"
+    },
+    "Hawkeye, Master Marksman": {
+      "name": "Hawkeye, Master Marksman",
+      "arenaId": 105025,
+      "set": "msh",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{1}{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Human Archer Hero",
+      "oracleText": "Reach, first strike\nTrick Arrows — Whenever Hawkeye becomes tapped, you may pay {1} up to three times. When you do, choose up to that many —\n• Net — Target creature can't block this turn.\n• Explosive — Hawkeye deals 2 damage to target player.\n• Boomerang — Discard a card, then draw a card.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/130/hawkeye-master-marksman?utm_source=api"
+    },
+    "Hawkeye, Trick Shot": {
+      "name": "Hawkeye, Trick Shot",
+      "arenaId": 105523,
+      "set": "msc",
+      "rarity": "rare",
+      "manaValue": 4.0,
+      "manaCost": "{3}{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Human Archer Hero",
+      "oracleText": "Reach, first strike\nWhenever Hawkeye or another Hero you control enters, it deals damage equal to the number of Heroes you control to any target.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/506/hawkeye-trick-shot?utm_source=api"
+    },
+    "Hawkeye, Young Avenger": {
+      "name": "Hawkeye, Young Avenger",
+      "arenaId": 105026,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 4.0,
+      "manaCost": "{3}{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Human Archer Hero",
+      "oracleText": "Reach\nIf a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, instead it deals that much damage plus X, where X is Hawkeye's power.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/131/hawkeye-young-avenger?utm_source=api"
+    },
+    "Hengegate Pathway": {
+      "name": "Hengegate Pathway // Mistgate Pathway",
+      "arenaId": 75310,
+      "set": "khm",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Land // Land",
+      "oracleText": "{T}: Add {W}.\n{T}: Add {U}.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/khm/260/hengegate-pathway-mistgate-pathway?utm_source=api"
+    },
+    "Herald's Horn": {
+      "name": "Herald's Horn",
+      "arenaId": 72531,
+      "set": "jmp",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{3}",
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "oracleText": "As this artifact enters, choose a creature type.\nCreature spells you cast of the chosen type cost {1} less to cast.\nAt the beginning of your upkeep, look at the top card of your library. If it's a creature card of the chosen type, you may reveal it and put it into your hand.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper"
+      ],
+      "source": "https://scryfall.com/card/jmp/469/heralds-horn?utm_source=api"
+    },
+    "Hero in Training": {
+      "name": "Hero in Training",
+      "arenaId": 104907,
+      "set": "msh",
+      "rarity": "common",
+      "manaValue": 3.0,
+      "manaCost": "{2}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Hero",
+      "oracleText": "When this creature enters, draw a card. If you control another Hero, you gain 2 life.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/16/hero-in-training?utm_source=api"
+    },
+    "Human Torch, Johnny Storm": {
+      "name": "Human Torch, Johnny Storm",
+      "arenaId": 105031,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{2}{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Human Hero",
+      "oracleText": "Flying\nWhenever you draw a card, if you control another Hero, Human Torch deals 1 damage to target opponent.\nPower-up — {6}{R}: Put three +1/+1 counters on Human Torch. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/136/human-torch-johnny-storm?utm_source=api"
+    },
+    "Inspiring Overseer": {
+      "name": "Inspiring Overseer",
+      "arenaId": null,
+      "set": "fdn",
+      "rarity": "common",
+      "manaValue": 3.0,
+      "manaCost": "{2}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Angel Cleric",
+      "oracleText": "Flying\nWhen this creature enters, you gain 1 life and draw a card.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fdn/736/inspiring-overseer?utm_source=api"
+    },
+    "Inspiring Vantage": {
+      "name": "Inspiring Vantage",
+      "arenaId": 90616,
+      "set": "otj",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {R} or {W}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/otj/269/inspiring-vantage?utm_source=api"
+    },
+    "Iron Man, Master of Machines": {
+      "name": "Iron Man, Master of Machines",
+      "arenaId": 105111,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 4.0,
+      "manaCost": "{2}{U}{R}",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Legendary Artifact Creature — Human Hero",
+      "oracleText": "Flying, vigilance\nIron Man gets +1/+0 for each other artifact you control.\nWhenever Iron Man attacks, if an artifact entered the battlefield under your control this turn, draw a card.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/216/iron-man-master-of-machines?utm_source=api"
+    },
+    "Island": {
+      "name": "Island",
+      "arenaId": null,
+      "set": "mdd",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Basic Land — Island",
+      "oracleText": "({T}: Add {U}.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+    },
+    "Izzet Signet": {
+      "name": "Izzet Signet",
+      "arenaId": null,
+      "set": "aa1",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Artifact",
+      "oracleText": "{1}, {T}: Add {U}{R}.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/aa1/8/izzet-signet?utm_source=api"
+    },
+    "Kid Loki": {
+      "name": "Kid Loki",
+      "arenaId": 104957,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 1.0,
+      "manaCost": "{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Creature — God Hero Villain",
+      "oracleText": "Each creature you control that you've put one or more +1/+1 counters on this turn has hexproof.\nWhenever you draw your second card each turn, put a +1/+1 counter on Kid Loki.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/63/kid-loki?utm_source=api"
+    },
+    "Kindred Discovery": {
+      "name": "Kindred Discovery",
+      "arenaId": 81713,
+      "set": "hbg",
+      "rarity": "rare",
+      "manaValue": 5.0,
+      "manaCost": "{3}{U}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment",
+      "oracleText": "As this enchantment enters, choose a creature type.\nWhenever a creature you control of the chosen type enters or attacks, draw a card.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/hbg/126/kindred-discovery?utm_source=api"
+    },
+    "Lightning Bolt": {
+      "name": "Lightning Bolt",
+      "arenaId": 105816,
+      "set": "msc",
+      "rarity": "uncommon",
+      "manaValue": 1.0,
+      "manaCost": "{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Lightning Bolt deals 3 damage to any target.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+    },
+    "Loran's Escape": {
+      "name": "Loran's Escape",
+      "arenaId": 82498,
+      "set": "bro",
+      "rarity": "common",
+      "manaValue": 1.0,
+      "manaCost": "{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/bro/14/lorans-escape?utm_source=api"
+    },
+    "Make a Stand": {
+      "name": "Make a Stand",
+      "arenaId": 94136,
+      "set": "fdn",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{2}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Creatures you control get +1/+0 and gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fdn/708/make-a-stand?utm_source=api"
+    },
+    "Marvel Boy, Noh-Varr": {
+      "name": "Marvel Boy, Noh-Varr",
+      "arenaId": 105753,
+      "set": "msc",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{1}{R/W}",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Kree Soldier Hero",
+      "oracleText": "Whenever another creature you control enters and whenever you activate a power-up ability, put a +1/+1 counter on Marvel Boy.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/743/marvel-boy-noh-varr?utm_source=api"
+    },
+    "Matt Murdock, Justice Seeker": {
+      "name": "Matt Murdock, Justice Seeker",
+      "arenaId": 105612,
+      "set": "msc",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Advisor Hero",
+      "oracleText": "At the beginning of combat on your turn, you may pay {1}. When you do, put a +1/+1 counter on target creature you control.\nEach creature you control with a counter on it has ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/602/matt-murdock-justice-seeker?utm_source=api"
+    },
+    "Metallic Mimic": {
+      "name": "Metallic Mimic",
+      "arenaId": 75829,
+      "set": "klr",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [],
+      "typeLine": "Artifact Creature — Shapeshifter",
+      "oracleText": "As this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nEach other creature you control of the chosen type enters with an additional +1/+1 counter on it.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/klr/251/metallic-mimic?utm_source=api"
+    },
+    "Mistwalker": {
+      "name": "Mistwalker",
+      "arenaId": 75107,
+      "set": "khm",
+      "rarity": "common",
+      "manaValue": 3.0,
+      "manaCost": "{2}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\nFlying\n{1}{U}: This creature gets +1/-1 until end of turn.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/khm/68/mistwalker?utm_source=api"
+    },
+    "Mountain": {
+      "name": "Mountain",
+      "arenaId": null,
+      "set": "mdd",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Basic Land — Mountain",
+      "oracleText": "({T}: Add {R}.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+    },
+    "Mox Amber": {
+      "name": "Mox Amber",
+      "arenaId": 67552,
+      "set": "dom",
+      "rarity": "mythic",
+      "manaValue": 0.0,
+      "manaCost": "{0}",
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact",
+      "oracleText": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/dom/224/mox-amber?utm_source=api"
+    },
+    "Mystic Monastery": {
+      "name": "Mystic Monastery",
+      "arenaId": 95790,
+      "set": "tdm",
+      "rarity": "uncommon",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "U",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped.\n{T}: Add {U}, {R}, or {W}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/tdm/262/mystic-monastery?utm_source=api"
+    },
+    "Needleverge Pathway": {
+      "name": "Needleverge Pathway // Pillarverge Pathway",
+      "arenaId": 73479,
+      "set": "znr",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Land // Land",
+      "oracleText": "{T}: Add {R}.\n{T}: Add {W}.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/znr/263/needleverge-pathway-pillarverge-pathway?utm_source=api"
+    },
+    "Negate": {
+      "name": "Negate",
+      "arenaId": 100504,
+      "set": "tmt",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{1}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Counter target noncreature spell.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/tmt/47/negate?utm_source=api"
+    },
+    "Night Nurse, Healer of Heroes": {
+      "name": "Night Nurse, Healer of Heroes",
+      "arenaId": 104919,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Doctor Hero",
+      "oracleText": "Flash\nLifelink\nWhen Night Nurse enters, choose target permanent card in your graveyard that was put there from anywhere this turn. Return it to your hand.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/26/night-nurse-healer-of-heroes?utm_source=api"
+    },
+    "Nighthawk, Dark Defender": {
+      "name": "Nighthawk, Dark Defender",
+      "arenaId": 105614,
+      "set": "msc",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Hero",
+      "oracleText": "Flying\nWhenever Nighthawk or another Hero you control enters, target creature gets +1/+1 until end of turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/604/nighthawk-dark-defender?utm_source=api"
+    },
+    "Of One Mind": {
+      "name": "Of One Mind",
+      "arenaId": 71127,
+      "set": "iko",
+      "rarity": "common",
+      "manaValue": 3.0,
+      "manaCost": "{2}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "oracleText": "This spell costs {2} less to cast if you control a Human creature and a non-Human creature.\nDraw two cards.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/iko/60/of-one-mind?utm_source=api"
+    },
+    "Omni-Changeling": {
+      "name": "Omni-Changeling",
+      "arenaId": 98380,
+      "set": "ecl",
+      "rarity": "uncommon",
+      "manaValue": 5.0,
+      "manaCost": "{3}{U}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\nConvoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nYou may have this creature enter as a copy of any creature on the battlefield, except it has changeling.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/ecl/62/omni-changeling?utm_source=api"
+    },
+    "Otawara, Soaring City": {
+      "name": "Otawara, Soaring City",
+      "arenaId": 79711,
+      "set": "neo",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Land",
+      "oracleText": "{T}: Add {U}.\nChannel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/neo/271/otawara-soaring-city?utm_source=api"
+    },
+    "Patchwork Banner": {
+      "name": "Patchwork Banner",
+      "arenaId": 91783,
+      "set": "blb",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{3}",
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "oracleText": "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\n{T}: Add one mana of any color.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/blb/247/patchwork-banner?utm_source=api"
+    },
+    "Path to Exile": {
+      "name": "Path to Exile",
+      "arenaId": 103704,
+      "set": "ltc",
+      "rarity": "uncommon",
+      "manaValue": 1.0,
+      "manaCost": "{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/ltc/175/path-to-exile?utm_source=api"
+    },
+    "Patriot, Shield Wielder": {
+      "name": "Patriot, Shield Wielder",
+      "arenaId": 104923,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Hero",
+      "oracleText": "{2}, {T}: Another target creature you control gets +2/+0 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/30/patriot-shield-wielder?utm_source=api"
+    },
+    "Plains": {
+      "name": "Plains",
+      "arenaId": null,
+      "set": "mdd",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Basic Land — Plains",
+      "oracleText": "({T}: Add {W}.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/mdd/292/plains?utm_source=api"
+    },
+    "Plaza of Heroes": {
+      "name": "Plaza of Heroes",
+      "arenaId": 82304,
+      "set": "dmu",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a legendary spell.\n{T}: Add one mana of any color among legendary permanents you control.\n{3}, {T}, Exile this land: Target legendary creature gains hexproof and indestructible until end of turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/dmu/252/plaza-of-heroes?utm_source=api"
+    },
+    "Quicksilver, Brash Blur": {
+      "name": "Quicksilver, Brash Blur",
+      "arenaId": 105043,
+      "set": "msh",
+      "rarity": "rare",
+      "manaValue": 1.0,
+      "manaCost": "{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Mutant Hero",
+      "oracleText": "If Quicksilver, Brash Blur is in your opening hand, you may begin the game with him on the battlefield.\nHaste\nPower-up — {4}{R}: Put a +1/+1 counter and a double strike counter on Quicksilver. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/148/quicksilver-brash-blur?utm_source=api"
+    },
+    "Raise the Palisade": {
+      "name": "Raise the Palisade",
+      "arenaId": 107455,
+      "set": "hoc",
+      "rarity": "mythic",
+      "manaValue": 5.0,
+      "manaCost": "{4}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "oracleText": "Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/hoc/18/raise-the-palisade?utm_source=api"
+    },
+    "Raugrin Triome": {
+      "name": "Raugrin Triome",
+      "arenaId": 71318,
+      "set": "iko",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "U",
+        "W"
+      ],
+      "typeLine": "Land — Island Mountain Plains",
+      "oracleText": "({T}: Add {U}, {R}, or {W}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/iko/251/raugrin-triome?utm_source=api"
+    },
+    "Recommission": {
+      "name": "Recommission",
+      "arenaId": 82506,
+      "set": "bro",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "oracleText": "Return target artifact or creature card with mana value 3 or less from your graveyard to the battlefield. If a creature enters this way, it enters with an additional +1/+1 counter on it.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/bro/22/recommission?utm_source=api"
+    },
+    "Reconnaissance Mission": {
+      "name": "Reconnaissance Mission",
+      "arenaId": 71132,
+      "set": "iko",
+      "rarity": "uncommon",
+      "manaValue": 4.0,
+      "manaCost": "{2}{U}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment",
+      "oracleText": "Whenever a creature you control deals combat damage to a player, you may draw a card.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/iko/65/reconnaissance-mission?utm_source=api"
+    },
+    "Relic of Legends": {
+      "name": "Relic of Legends",
+      "arenaId": 82288,
+      "set": "dmu",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{3}",
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "oracleText": "{T}: Add one mana of any color.\nTap an untapped legendary creature you control: Add one mana of any color.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/dmu/236/relic-of-legends?utm_source=api"
+    },
+    "Repulsor Rays": {
+      "name": "Repulsor Rays",
+      "arenaId": null,
+      "set": "msc",
+      "rarity": "common",
+      "manaValue": 1.0,
+      "manaCost": "{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "oracleText": "Repulsor Rays deals 3 damage to target creature.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/854/repulsor-rays?utm_source=api"
+    },
+    "Rescue, Pepper Potts": {
+      "name": "Rescue, Pepper Potts",
+      "arenaId": 105765,
+      "set": "msc",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{1}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Artifact Creature — Human Hero",
+      "oracleText": "Flash\nFlying\nWhen Rescue enters, return up to one other target artifact or creature you control to its owner's hand. If it was an artifact, put a +1/+1 counter on Rescue.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/755/rescue-pepper-potts?utm_source=api"
+    },
+    "Rhystic Study": {
+      "name": "Rhystic Study",
+      "arenaId": 96260,
+      "set": "fca",
+      "rarity": "mythic",
+      "manaValue": 3.0,
+      "manaCost": "{2}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment",
+      "oracleText": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fca/31/rhystic-study?utm_source=api"
+    },
+    "Riverglide Pathway": {
+      "name": "Riverglide Pathway // Lavaglide Pathway",
+      "arenaId": 73481,
+      "set": "znr",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Land // Land",
+      "oracleText": "{T}: Add {U}.\n{T}: Add {R}.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/znr/264/riverglide-pathway-lavaglide-pathway?utm_source=api"
+    },
+    "Roaming Throne": {
+      "name": "Roaming Throne",
+      "arenaId": 87421,
+      "set": "lci",
+      "rarity": "rare",
+      "manaValue": 4.0,
+      "manaCost": "{4}",
+      "colorIdentity": [],
+      "typeLine": "Artifact Creature — Golem",
+      "oracleText": "Ward {2}\nAs this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nIf a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/lci/258/roaming-throne?utm_source=api"
+    },
+    "Sacred Foundry": {
+      "name": "Sacred Foundry",
+      "arenaId": null,
+      "set": "trk",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Land — Mountain Plains",
+      "oracleText": "({T}: Add {R} or {W}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/trk/295/sacred-foundry?utm_source=api"
+    },
+    "Scalding Tarn": {
+      "name": "Scalding Tarn",
+      "arenaId": 77062,
+      "set": "mh2",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/mh2/254/scalding-tarn?utm_source=api"
+    },
+    "Seachrome Coast": {
+      "name": "Seachrome Coast",
+      "arenaId": 83958,
+      "set": "one",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {W} or {U}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/one/258/seachrome-coast?utm_source=api"
+    },
+    "Secluded Courtyard": {
+      "name": "Secluded Courtyard",
+      "arenaId": 93980,
+      "set": "fdn",
+      "rarity": "uncommon",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type or activate an ability of a creature source of the chosen type.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fdn/267/secluded-courtyard?utm_source=api"
+    },
+    "Shivan Reef": {
+      "name": "Shivan Reef",
+      "arenaId": 82307,
+      "set": "dmu",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}.\n{T}: Add {U} or {R}. This land deals 1 damage to you.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/dmu/255/shivan-reef?utm_source=api"
+    },
+    "Sizzling Changeling": {
+      "name": "Sizzling Changeling",
+      "arenaId": 98476,
+      "set": "ecl",
+      "rarity": "uncommon",
+      "manaValue": 3.0,
+      "manaCost": "{2}{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\nWhen this creature dies, exile the top card of your library. Until the end of your next turn, you may play that card.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/ecl/155/sizzling-changeling?utm_source=api"
+    },
+    "Skyward Spider": {
+      "name": "Skyward Spider",
+      "arenaId": 97964,
+      "set": "spm",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{W/U}{W/U}",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Creature — Spider Human Hero",
+      "oracleText": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nThis creature has flying as long as it's modified. (Equipment, Auras you control, and counters are modifications.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/spm/146/skyward-spider?utm_source=api"
+    },
+    "Sokenzan, Crucible of Defiance": {
+      "name": "Sokenzan, Crucible of Defiance",
+      "arenaId": 79716,
+      "set": "neo",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Land",
+      "oracleText": "{T}: Add {R}.\nChannel — {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/neo/276/sokenzan-crucible-of-defiance?utm_source=api"
+    },
+    "Soul Partition": {
+      "name": "Soul Partition",
+      "arenaId": 82510,
+      "set": "bro",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Exile target nonland permanent. For as long as that card remains exiled, its owner may play it. A spell cast by an opponent this way costs {2} more to cast.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/bro/26/soul-partition?utm_source=api"
+    },
+    "Spectacular Spider-Man": {
+      "name": "Spectacular Spider-Man",
+      "arenaId": 97829,
+      "set": "spm",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Spider Human Hero",
+      "oracleText": "Flash\n{1}: Spectacular Spider-Man gains flying until end of turn.\n{1}, Sacrifice Spectacular Spider-Man: Creatures you control gain hexproof and indestructible until end of turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/spm/14/spectacular-spider-man?utm_source=api"
+    },
+    "Speed, Young Avenger": {
+      "name": "Speed, Young Avenger",
+      "arenaId": 105047,
+      "set": "msh",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{1}{R}",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Mutant Hero",
+      "oracleText": "Haste\nWhenever you cast a noncreature spell, you may pay {1}. When you do, target creature with haste can't be blocked this turn except by creatures with haste.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/152/speed-young-avenger?utm_source=api"
+    },
+    "Spell Pierce": {
+      "name": "Spell Pierce",
+      "arenaId": 79505,
+      "set": "neo",
+      "rarity": "common",
+      "manaValue": 1.0,
+      "manaCost": "{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Counter target noncreature spell unless its controller pays {2}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/neo/80/spell-pierce?utm_source=api"
+    },
+    "Spider-Woman, Stunning Savior": {
+      "name": "Spider-Woman, Stunning Savior",
+      "arenaId": 97970,
+      "set": "spm",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W/U}",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Spider Human Hero",
+      "oracleText": "Flying\nVenom Blast — Artifacts and creatures your opponents control enter tapped.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/spm/152/spider-woman-stunning-savior?utm_source=api"
+    },
+    "Spirebluff Canal": {
+      "name": "Spirebluff Canal",
+      "arenaId": 90617,
+      "set": "otj",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {U} or {R}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/otj/270/spirebluff-canal?utm_source=api"
+    },
+    "Spirited Companion": {
+      "name": "Spirited Companion",
+      "arenaId": 93545,
+      "set": "j25",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{1}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment Creature — Dog",
+      "oracleText": "When this creature enters, draw a card.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/j25/256/spirited-companion?utm_source=api"
+    },
+    "Stalactite Dagger": {
+      "name": "Stalactite Dagger",
+      "arenaId": 98583,
+      "set": "ecl",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "oracleText": "When this Equipment enters, create a 1/1 colorless Shapeshifter creature token with changeling. (It's every creature type.)\nEquipped creature gets +1/+1 and is all creature types.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/ecl/261/stalactite-dagger?utm_source=api"
+    },
+    "Steam Vents": {
+      "name": "Steam Vents",
+      "arenaId": null,
+      "set": "trk",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Land — Island Mountain",
+      "oracleText": "({T}: Add {U} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/trk/298/steam-vents?utm_source=api"
+    },
+    "Sulfur Falls": {
+      "name": "Sulfur Falls",
+      "arenaId": 67598,
+      "set": "dom",
+      "rarity": "rare",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped unless you control an Island or a Mountain.\n{T}: Add {U} or {R}.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/dom/247/sulfur-falls?utm_source=api"
+    },
+    "Swan Song": {
+      "name": "Swan Song",
+      "arenaId": 54453,
+      "set": "ha3",
+      "rarity": "rare",
+      "manaValue": 1.0,
+      "manaCost": "{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/ha3/9/swan-song?utm_source=api"
+    },
+    "Swiftfoot Boots": {
+      "name": "Swiftfoot Boots",
+      "arenaId": 93971,
+      "set": "fdn",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "oracleText": "Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fdn/258/swiftfoot-boots?utm_source=api"
+    },
+    "Swiftwater Cliffs": {
+      "name": "Swiftwater Cliffs",
+      "arenaId": 95796,
+      "set": "tdm",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {R}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/tdm/268/swiftwater-cliffs?utm_source=api"
+    },
+    "Swords to Plowshares": {
+      "name": "Swords to Plowshares",
+      "arenaId": 103707,
+      "set": "ltc",
+      "rarity": "uncommon",
+      "manaValue": 1.0,
+      "manaCost": "{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Exile target creature. Its controller gains life equal to its power.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/ltc/178/swords-to-plowshares?utm_source=api"
+    },
+    "Talisman of Conviction": {
+      "name": "Talisman of Conviction",
+      "arenaId": null,
+      "set": "aa1",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Artifact",
+      "oracleText": "{T}: Add {C}.\n{T}: Add {R} or {W}. This artifact deals 1 damage to you.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/aa1/17/talisman-of-conviction?utm_source=api"
+    },
+    "Talisman of Creativity": {
+      "name": "Talisman of Creativity",
+      "arenaId": null,
+      "set": "aa1",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Artifact",
+      "oracleText": "{T}: Add {C}.\n{T}: Add {U} or {R}. This artifact deals 1 damage to you.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/aa1/18/talisman-of-creativity?utm_source=api"
+    },
+    "Talisman of Progress": {
+      "name": "Talisman of Progress",
+      "arenaId": null,
+      "set": "aa1",
+      "rarity": "uncommon",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Artifact",
+      "oracleText": "{T}: Add {C}.\n{T}: Add {W} or {U}. This artifact deals 1 damage to you.",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/aa1/24/talisman-of-progress?utm_source=api"
+    },
+    "Teferi's Protection": {
+      "name": "Teferi's Protection",
+      "arenaId": 105215,
+      "set": "mar",
+      "rarity": "mythic",
+      "manaValue": 3.0,
+      "manaCost": "{2}{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "oracleText": "Until your next turn, your life total can't change and you gain protection from everything. All permanents you control phase out. (While they're phased out, they're treated as though they don't exist. They phase in before you untap during your untap step.)\nExile Teferi's Protection.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/mar/51/teferis-protection?utm_source=api"
+    },
+    "Terramorphic Expanse": {
+      "name": "Terramorphic Expanse",
+      "arenaId": 105838,
+      "set": "msc",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/828/terramorphic-expanse?utm_source=api"
+    },
+    "The Wondrous Wasp": {
+      "name": "The Wondrous Wasp",
+      "arenaId": 104979,
+      "set": "msh",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{1}{U}",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Human Hero",
+      "oracleText": "Flash\nFlying\nWasp's Sting — When The Wondrous Wasp enters, tap up to one target creature. It loses all abilities for as long as The Wondrous Wasp remains on the battlefield.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msh/84/the-wondrous-wasp?utm_source=api"
+    },
+    "Thraben Inspector": {
+      "name": "Thraben Inspector",
+      "arenaId": 86087,
+      "set": "sir",
+      "rarity": "common",
+      "manaValue": 1.0,
+      "manaCost": "{W}",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Soldier",
+      "oracleText": "When this creature enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/sir/51/thraben-inspector?utm_source=api"
+    },
+    "Three Tree Mascot": {
+      "name": "Three Tree Mascot",
+      "arenaId": 94110,
+      "set": "fdn",
+      "rarity": "common",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [],
+      "typeLine": "Artifact Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)\n{1}: Add one mana of any color. Activate only once each turn.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/fdn/682/three-tree-mascot?utm_source=api"
+    },
+    "Thriving Bluff": {
+      "name": "Thriving Bluff",
+      "arenaId": 107380,
+      "set": "msc",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped. As it enters, choose a color other than red.\n{T}: Add {R} or one mana of the chosen color.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/578/thriving-bluff?utm_source=api"
+    },
+    "Thriving Heath": {
+      "name": "Thriving Heath",
+      "arenaId": 107382,
+      "set": "msc",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped. As it enters, choose a color other than white.\n{T}: Add {W} or one mana of the chosen color.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/580/thriving-heath?utm_source=api"
+    },
+    "Thriving Isle": {
+      "name": "Thriving Isle",
+      "arenaId": 107383,
+      "set": "msc",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped. As it enters, choose a color other than blue.\n{T}: Add {U} or one mana of the chosen color.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/msc/581/thriving-isle?utm_source=api"
+    },
+    "Tome of Legends": {
+      "name": "Tome of Legends",
+      "arenaId": 70465,
+      "set": "eld",
+      "rarity": "rare",
+      "manaValue": 2.0,
+      "manaCost": "{2}",
+      "colorIdentity": [],
+      "typeLine": "Artifact — Book",
+      "oracleText": "This artifact enters with a page counter on it.\nWhenever your commander enters or attacks, put a page counter on this artifact.\n{1}, {T}, Remove a page counter from this artifact: Draw a card.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/eld/332/tome-of-legends?utm_source=api"
+    },
+    "Tranquil Cove": {
+      "name": "Tranquil Cove",
+      "arenaId": 95798,
+      "set": "tdm",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {U}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/tdm/270/tranquil-cove?utm_source=api"
+    },
+    "Unclaimed Territory": {
+      "name": "Unclaimed Territory",
+      "arenaId": 66495,
+      "set": "xln",
+      "rarity": "uncommon",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "oracleText": "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type.",
+      "brawl": "legal",
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/xln/258/unclaimed-territory?utm_source=api"
+    },
+    "Universal Automaton": {
+      "name": "Universal Automaton",
+      "arenaId": 71576,
+      "set": "j21",
+      "rarity": "common",
+      "manaValue": 1.0,
+      "manaCost": "{1}",
+      "colorIdentity": [],
+      "typeLine": "Artifact Creature — Shapeshifter",
+      "oracleText": "Changeling (This card is every creature type.)",
+      "brawl": "legal",
+      "games": [
+        "arena"
+      ],
+      "source": "https://scryfall.com/card/j21/759/universal-automaton?utm_source=api"
+    },
+    "Wind-Scarred Crag": {
+      "name": "Wind-Scarred Crag",
+      "arenaId": 95799,
+      "set": "tdm",
+      "rarity": "common",
+      "manaValue": 0.0,
+      "manaCost": "",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {W}.",
+      "brawl": "legal",
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "source": "https://scryfall.com/card/tdm/271/wind-scarred-crag?utm_source=api"
+    }
+  }
+}

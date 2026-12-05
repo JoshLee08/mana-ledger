@@ -516,3 +516,7 @@ progress::-moz-progress-bar { transition: inline-size var(--motion-panel) var(--
 #signed-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 #signed-in p { flex-basis: 100%; margin-block: 4px; }
 #account-status { overflow-wrap: anywhere; }
+#captain-playbook-content { padding: 0 0 1rem; line-height: 1.65; }
+#captain-playbook-content h3 { margin-top: .75rem; }
+#captain-playbook-content ol { padding-left: 1.4rem; }
+#captain-playbook-content li + li { margin-top: .8rem; }

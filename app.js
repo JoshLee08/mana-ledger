@@ -816,14 +816,24 @@ function renderCards() {
   const collection = activeCollection();
   const counts = tally(cards, collection, state.rarities);
   const avengers = activeDeck().id === baseDeck.id;
+  $('captain-playbook').hidden = !avengers;
+  if (avengers) {
+    const guide = captainPhaseGuides[state.phase];
+    const moves = element('ol');
+    moves.append(...guide.moves.map(move => element('li', '', move)));
+    $('captain-playbook-content').replaceChildren(
+      element('h3', '', guide.focus),
+      element('p', '', guide.why),
+      moves,
+      element('p', 'muted small', 'Arena Brawl · 100 cards including the commander · checked December 4, 2026. Saved collection and wildcard logs are retained. These are deck-building recommendations, not measured match results.')
+    );
+  }
   $('phase-needs').hidden = !avengers;
   if (avengers) {
     const wildcards = rarities.filter(rarity => counts.required[rarity])
       .map(rarity => counts.required[rarity] + ' ' + rarity);
     $('phase-wildcards').textContent = wildcards.length ? wildcards.join(' · ') : 'No named crafts tracked yet';
-    $('phase-note').textContent = state.phase < 2
-      ? 'Based on your Arena screenshots. The nine cards outside the original screenshots are marked owned.'
-      : 'Cards added since the previous phase start marked as needed. Other missing cards you’ve marked are included if they’re in this phase.';
+    $('phase-note').textContent = 'Your saved ownership and wildcard logs are retained. New upgrade cards start as needed; unchecked cards need an ownership update. Open “How to play this phase” for the plan and main moves.';
     $('paste-phase-one').hidden = !activePhaseOne();
   }
   const percentage = counts.total ? Math.floor(counts.owned * 100 / counts.total) : 0;

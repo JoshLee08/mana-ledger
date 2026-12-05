@@ -2,67 +2,67 @@ Commander
 1 Captain America, Team Leader
 
 Deck
-1 Brave Brawler
-1 Captain America, Living Legend
-1 Patriot, Shield Wielder
-1 Night Nurse, Healer of Heroes
-1 Falcon, Winged Wonder
+1 Quicksilver, Brash Blur
 1 Kid Loki
-1 Human Torch, Johnny Storm
-1 Misty Knight, Hero for Hire
-1 Speed, Young Avenger
-1 Iron Man, Tony Stark
-1 Iron Man, Master of Machines
-1 Invisible Woman, Sue Storm
 1 Universal Automaton
+1 Speed, Young Avenger
+1 Matt Murdock, Justice Seeker
+1 Night Nurse, Healer of Heroes
+1 Rescue, Pepper Potts
+1 Nighthawk, Dark Defender
+1 Marvel Boy, Noh-Varr
+1 Skyward Spider
+1 Bucky Barnes, Eager Ally
+1 Captain America, Living Legend
+1 Captain America, Wings of Freedom
+1 Hero in Training
+1 Echo, Perceptive Prodigy
+1 Flock Impostor
 1 Faceless Agent
+1 Changeling Wayfinder
 1 Bloodline Pretender
 1 Three Tree Mascot
-1 Hawkeye, Trick Shot
-1 Barkform Harvester
-1 Changeling Wayfinder
 1 Sizzling Changeling
-1 Omni-Changeling
-1 Flock Impostor
-1 Captain America, Wings of Freedom
-1 Roaming Throne
-1 Spectacular Spider-Man
-1 Resolute Reinforcements
-1 Spirited Companion
-1 Agent Phil Coulson
+1 Director Nick Fury
+1 Iron Man, Master of Machines
+1 The Wondrous Wasp
 1 Metallic Mimic
-1 Inspiring Overseer
+1 Araña, Heart of the Spider
+1 Hawkeye, Trick Shot
+1 Spider-Woman, Stunning Savior
+1 Spectacular Spider-Man
+1 Agent Phil Coulson
+1 Roaming Throne
 1 Arcane Signet
-1 Herald's Horn
-1 Urza's Incubator
-1 Izzet Signet
 1 Talisman of Progress
 1 Talisman of Conviction
 1 Talisman of Creativity
-1 Panharmonicon
-1 Patchwork Banner
-1 Swiftfoot Boots
-1 Maskwood Nexus
+1 Tome of Legends
+1 Relic of Legends
+1 Mox Amber
+1 Cosmic Cube
 1 Swords to Plowshares
 1 Path to Exile
 1 Lightning Bolt
+1 Repulsor Rays
 1 Abrade
 1 Destroy Evil
+1 Crib Swap
+1 Spell Pierce
 1 Negate
 1 Counterspell
 1 Dovin's Veto
-1 Spell Pierce
-1 Gods Willing
 1 Loran's Escape
-1 Take Up the Shield
-1 Make a Stand
-1 Kindred Discovery
-1 Of One Mind
+1 Gods Willing
+1 Boros Charm
+1 Akroma's Will
+1 Reconnaissance Mission
 1 Chart a Course
 1 Expressive Iteration
-1 Personify
-1 Crib Swap
-1 Recommission
+1 Of One Mind
+1 Swiftfoot Boots
+1 Soul Partition
+1 Kindred Discovery
 1 Command Tower
 1 Avengers Tower
 1 Secluded Courtyard
@@ -70,13 +70,14 @@ Deck
 1 Mystic Monastery
 1 Evolving Wilds
 1 Terramorphic Expanse
-1 Tranquil Cove
-1 Swiftwater Cliffs
-1 Wind-Scarred Crag
-1 Azorius Guildgate
-1 Boros Guildgate
-1 Izzet Guildgate
+1 Adarkar Wastes
+1 Shivan Reef
+1 Battlefield Forge
 1 Escape Tunnel
+1 Ash Barrens
+1 Hallowed Fountain
+1 Steam Vents
+1 Sacred Foundry
 9 Plains
 8 Island
-7 Mountain
+6 Mountain

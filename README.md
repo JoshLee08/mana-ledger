@@ -60,6 +60,10 @@ node scripts/test-account-auth.cjs
 
 The Brawl upgrade plan has five full deck lists. Open a phase to copy its commander and the 99-card main deck.
 
+The phases now build toward a Hero tempo deck: cheap Heroes grow Captain America, Roaming Throne doubles key triggers, and Wings of Freedom or Akroma’s Will finishes combat. Cosmic Cube joins in Phase 3. Open **How to play this phase** in the tracker for sequencing and protection advice, or read the full [Captain America play guide](decks/captain-america/PLAY-GUIDE.md), including upgrade differences and crafting costs. Saved collection data and wildcard logs are retained.
+
+Run `node scripts/test-captain-decks.cjs` to check import consistency, 100-card counts, singleton rules, color identity, Arena metadata, rarities, and the upgrade path. Card availability and Brawl legality were checked on December 4, 2026; no gameplay win rate is claimed.
+
 | Phase | Deck list |
 | --- | --- |
 | 1 | [Budget Avengers](decks/captain-america/phase-1-budget-avengers.txt) |

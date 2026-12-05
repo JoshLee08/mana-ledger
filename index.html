@@ -6,16 +6,16 @@
 <meta name="description" content="Track your Magic: The Gathering Arena deck, wildcards, and crafting goals.">
 <meta name="theme-color" content="#100e17">
 <title>Mana Ledger — Arena deck tracker</title>
-<link rel="stylesheet" href="style.css?v=card-types-20261204">
-<script defer src="decks.js"></script>
-<script defer src="model.js?v=card-types-20261204"></script>
+<link rel="stylesheet" href="style.css?v=hero-plan-20261204">
+<script defer src="decks.js?v=hero-plan-20261204"></script>
+<script defer src="model.js?v=hero-plan-20261204"></script>
 <script defer src="arena-sources.js"></script>
 <script defer src="card-types.js"></script>
 <script defer src="account-config.js?v=signin-recovery-20261202"></script>
 <script defer src="account-sync.js?v=signin-recovery-20261202"></script>
 <script defer src="account-auth.js?v=signin-recovery-20261202"></script>
 <script defer src="supabase-account.js?v=signin-recovery-20261202"></script>
-<script defer src="app.js?v=card-types-20261204"></script>
+<script defer src="app.js?v=hero-plan-20261204"></script>
 </head>
 <body>
 <header class="top" id="site-header"><div class="frame top-inner">
@@ -79,6 +79,10 @@
           <p class="muted small" id="phase-note"></p>
           <button class="text-button" id="paste-phase-one" type="button" hidden>Add missing card names</button>
         </div>
+      </details>
+      <details class="deck-summary disclosure" id="captain-playbook" data-panel="captain-playbook">
+        <summary>How to play this phase</summary>
+        <div id="captain-playbook-content"></div>
       </details>
       <div class="filters">
         <div class="tabs" role="group" aria-label="Card status filter">
