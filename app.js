@@ -654,6 +654,10 @@ function renderPhaseOverview() {
 
 const cardNameOrder = new Intl.Collator(undefined, {sensitivity: 'base', numeric: true});
 const sourceTypes = ['Arena pack', 'Arena set', 'Tabletop deck'];
+$('type-filter').append(
+  ...cardTypeCatalog.types.map(type => option(type.toLowerCase(), type)),
+  option('unknown', 'Unknown type')
+);
 
 function sourcesFor(card) {
   const release = card.printing.split(' · ')[0].toLowerCase();
@@ -735,6 +739,7 @@ const phaseChoices = phaseNames.map((name, index) => ({value: index, label: (ind
 function resetFilters() {
   statusFilter = activeDeck().id === baseDeck.id ? 'needed' : 'all';
   $('rarity-filter').value = 'all';
+  $('type-filter').value = 'all';
   $('source-filter').value = 'all';
   $('search').value = '';
   page = 0;
@@ -829,11 +834,12 @@ function renderCards() {
   document.querySelectorAll('[data-filter]').forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.filter === statusFilter));
   const query = cardKey($('search').value);
   const selectedRarity = $('rarity-filter').value;
+  const selectedType = $('type-filter').value;
   const selectedSource = $('source-filter').value;
   const sourcesByCard = new Map(cards.map(card => [card.key, sourcesFor(card)]));
   const visible = cards.filter(card => {
     const matchesSource = selectedSource === 'all' || sourcesByCard.get(card.key).some(source => source.code === selectedSource);
-    return matchesSource && (!query || card.key.includes(query)) &&
+    return matchesSource && matchesCardType(card, selectedType) && (!query || card.key.includes(query)) &&
       (statusFilter === 'all' || cardStatus(card, collection) === statusFilter) &&
       (selectedRarity === 'all' || cardRarity(card, state.rarities) === selectedRarity);
   });
@@ -844,7 +850,7 @@ function renderCards() {
   $('card-heading').hidden = !visible.length;
   pagination.hidden = !visible.length;
   if (!visible.length) {
-    const blank = activePhaseOne() && statusFilter === 'needed' && !query && selectedRarity === 'all' && selectedSource === 'all'
+    const blank = activePhaseOne() && statusFilter === 'needed' && !query && selectedRarity === 'all' && selectedType === 'all' && selectedSource === 'all'
       ? 'No tracked missing cards in Phase 1.'
       : 'No cards match these filters.';
     rows.append(element('p', 'empty', blank));
@@ -900,7 +906,7 @@ document.querySelectorAll('[data-filter]').forEach(tab => tab.addEventListener('
   renderCards();
 }));
 $('search').addEventListener('input', () => { page = 0; renderCards(); });
-for (const filter of [$('rarity-filter'), $('source-filter')]) {
+for (const filter of [$('rarity-filter'), $('type-filter'), $('source-filter')]) {
   filter.addEventListener('change', () => { page = 0; renderCards(); });
 }
 

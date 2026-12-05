@@ -46,6 +46,14 @@ function parseList(text, strict = true) {
   return {cards: [...cards.values()], invalid};
 }
 
+function matchesCardType(card, selectedType) {
+  if (selectedType === 'all') return true;
+  const mask = Object.hasOwn(cardTypeCatalog.cards, card.key) ? cardTypeCatalog.cards[card.key] : 0;
+  if (selectedType === 'unknown') return !mask;
+  const index = cardTypeCatalog.types.findIndex(type => type.toLowerCase() === selectedType);
+  return index >= 0 && Boolean(mask & (1 << index));
+}
+
 function cardRarity(card, overrides) {
   if (basicLands.has(card.key)) return 'basic';
   if (Object.hasOwn(overrides, card.key)) return overrides[card.key];

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+", re.ASCII)
 USERNAME = re.compile(r"[a-z0-9][a-z0-9_.-]{2,31}")
 RARITIES = ("common", "uncommon", "rare", "mythic")
-ASSETS = {"app.js", "account-sync.js", "account-config.js", "supabase-account.js", "account-auth.js", "arena-sources.js", "decks.js", "hero.webp", "model.js", "style.css"}
+ASSETS = {"app.js", "account-sync.js", "account-config.js", "supabase-account.js", "account-auth.js", "arena-sources.js", "card-types.js", "decks.js", "hero.webp", "model.js", "style.css"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY,

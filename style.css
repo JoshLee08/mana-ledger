@@ -125,7 +125,7 @@ h2 { font: 600 1.58rem/1.16 Georgia, serif; margin: 0; letter-spacing: -.025em; 
 .tabs button { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 6px 11px; font-size: .875rem; font-weight: 660; border-radius: 6px; }
 .tabs button[aria-pressed=true] { background: #302340; color: #e3cfff; border-color: #513b6a; }
 .tabs button:hover { color: #fff; }
-.search-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(105px, .65fr) minmax(0, 1fr); align-items: end; gap: 9px; }
+.search-row { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(105px, 1fr)); align-items: end; gap: 9px; }
 .search { position: relative; }
 .search span { position: absolute; left: 10px; top: 5px; font-size: 1.35rem; color: var(--muted); pointer-events: none; }
 .search input { padding-left: 33px; }
@@ -467,6 +467,7 @@ progress::-moz-progress-bar { transition: inline-size var(--motion-panel) var(--
 @media (max-width: 580px) {
   .search-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-row .search { grid-column: 1 / -1; }
+  .search-row .field:last-child { grid-column: 1 / -1; }
   #card-heading { display: none; }
   #card-rows .row {
     grid-template-columns: auto minmax(0, 1fr); justify-items: start; gap: 6px 10px;

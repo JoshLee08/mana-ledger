@@ -6,15 +6,16 @@
 <meta name="description" content="Track your Magic: The Gathering Arena deck, wildcards, and crafting goals.">
 <meta name="theme-color" content="#100e17">
 <title>Mana Ledger — Arena deck tracker</title>
-<link rel="stylesheet" href="style.css?v=signin-recovery-20261202">
+<link rel="stylesheet" href="style.css?v=card-types-20261204">
 <script defer src="decks.js"></script>
-<script defer src="model.js"></script>
+<script defer src="model.js?v=card-types-20261204"></script>
 <script defer src="arena-sources.js"></script>
+<script defer src="card-types.js"></script>
 <script defer src="account-config.js?v=signin-recovery-20261202"></script>
 <script defer src="account-sync.js?v=signin-recovery-20261202"></script>
 <script defer src="account-auth.js?v=signin-recovery-20261202"></script>
 <script defer src="supabase-account.js?v=signin-recovery-20261202"></script>
-<script defer src="app.js?v=signin-recovery-20261202"></script>
+<script defer src="app.js?v=card-types-20261204"></script>
 </head>
 <body>
 <header class="top" id="site-header"><div class="frame top-inner">
@@ -89,6 +90,7 @@
         <div class="search-row">
           <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search cards" placeholder="Search cards…"></div>
           <select id="rarity-filter" aria-label="Filter by rarity"><option value="all">All rarities</option><option value="common">Common</option><option value="uncommon">Uncommon</option><option value="rare">Rare</option><option value="mythic">Mythic</option><option value="unknown">Unassigned</option><option value="basic">Basic land</option></select>
+          <div class="field"><label for="type-filter">Card type</label><select id="type-filter"><option value="all">All card types</option></select></div>
           <div class="field"><label for="source-filter">Pack / set</label><select id="source-filter"><option value="all">All packs and sets</option></select></div>
         </div>
       </div>

@@ -70,6 +70,10 @@ The Brawl upgrade plan has five full deck lists. Open a phase to copy its comman
 
 ## Card sources
 
+In **Deck cards**, use **Card type** to show artifacts, creatures, enchantments, lands, and other types. This works together with search, status, rarity, and pack/set filters. Cards with multiple types or two faces match each of their types. **Unknown type** shows cards absent from the bundled metadata.
+
+Type metadata is bundled for offline use and imported decks. To refresh it, download [MTGJSON AtomicCards.json.gz](https://mtgjson.com/api/v5/AtomicCards.json.gz), then run `python3 scripts/build-card-types.py /path/to/AtomicCards.json.gz`. Run `node scripts/test-card-types.cjs` to validate type matching and starter deck coverage.
+
 In **Deck cards**, use **Pack / set** to filter by a known Arena pack, set, or tabletop deck. Pack labels show possible pulls. Check the Arena store for current availability.
 
 The bundled catalog uses Scryfall and MTGJSON data. Its generator is in [scripts/build-arena-sources.py](scripts/build-arena-sources.py).
