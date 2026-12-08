@@ -6,7 +6,7 @@
 <meta name="description" content="Track your Magic: The Gathering Arena deck, wildcards, and crafting goals.">
 <meta name="theme-color" content="#f4f1e8">
 <title>Mana Ledger — Arena deck tracker</title>
-<link rel="stylesheet" href="style.css?v=deck-hierarchy-20261207">
+<link rel="stylesheet" href="style.css?v=ivory-blue-20261207">
 <script defer src="decks.js?v=hero-plan-20261204"></script>
 <script defer src="model.js?v=hero-plan-20261204"></script>
 <script defer src="arena-sources.js"></script>
@@ -15,7 +15,7 @@
 <script defer src="account-sync.js?v=signin-recovery-20261202"></script>
 <script defer src="account-auth.js?v=signin-recovery-20261202"></script>
 <script defer src="supabase-account.js?v=signin-recovery-20261202"></script>
-<script defer src="app.js?v=deck-hierarchy-20261207"></script>
+<script defer src="app.js?v=ivory-blue-20261207"></script>
 </head>
 <body>
 <header class="top" id="site-header"><div class="frame top-inner">
@@ -70,6 +70,15 @@
         <progress id="progress" max="100" value="0" aria-label="Confirmed owned card copies"></progress>
       </section>
     </div>
+    <details class="panel disclosure" id="phase-overview" data-panel="phases">
+      <summary>Compare upgrade phases</summary>
+      <div class="phase-grid" id="phase-grid"></div>
+      <div class="phase-needs" id="phase-needs" hidden>
+        <h3>Wildcards for this phase</h3><p id="phase-wildcards"></p>
+        <p class="muted small" id="phase-note"></p>
+        <button class="text-button" id="paste-phase-one" type="button" hidden>Add missing card names</button>
+      </div>
+    </details>
     <div class="panel deck-panel">
       <div class="collection-head"><div><h2>Deck cards</h2><p id="deck-description"></p></div><button class="button secondary" id="copy-list">Copy Arena list</button></div>
       <div class="filters">
@@ -90,15 +99,6 @@
       <div id="card-rows"></div>
       <div class="pagination" id="pagination"></div>
     </div>
-    <details class="panel disclosure" id="phase-overview" data-panel="phases">
-      <summary>Compare upgrade phases</summary>
-      <div class="phase-grid" id="phase-grid"></div>
-      <div class="phase-needs" id="phase-needs" hidden>
-        <h3>Wildcards for this phase</h3><p id="phase-wildcards"></p>
-        <p class="muted small" id="phase-note"></p>
-        <button class="text-button" id="paste-phase-one" type="button" hidden>Add missing card names</button>
-      </div>
-    </details>
     <details class="panel disclosure supporting-guide" id="captain-playbook" data-panel="captain-playbook">
       <summary>How to play this phase</summary>
       <div id="captain-playbook-content"></div>
