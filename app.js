@@ -396,7 +396,7 @@ function cardArt(entry) {
   const preview = element('div', 'priority-art');
   const fallback = element('div', 'priority-art-fallback');
   const imageStatus = element('span', '', 'Loading card image…');
-  fallback.append(element('span', 'tile violet', '◇'), imageStatus);
+  fallback.append(element('span', 'tile', '◇'), imageStatus);
   const art = element('img');
   art.alt = entry.name + ' Magic card';
   art.width = 488;

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Track your Magic: The Gathering Arena deck, wildcards, and crafting goals.">
-<meta name="theme-color" content="#100e17">
+<meta name="theme-color" content="#151615">
 <title>Mana Ledger — Arena deck tracker</title>
-<link rel="stylesheet" href="style.css?v=hero-plan-20261204">
+<link rel="stylesheet" href="style.css?v=brass-charcoal-20261207">
 <script defer src="decks.js?v=hero-plan-20261204"></script>
 <script defer src="model.js?v=hero-plan-20261204"></script>
 <script defer src="arena-sources.js"></script>
@@ -19,7 +19,7 @@
 </head>
 <body>
 <header class="top" id="site-header"><div class="frame top-inner">
-  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✧</span><span>Mana Ledger <small>MTG ARENA COMPANION</small></span></a>
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 34" fill="none"><rect x="4" y="3" width="23" height="28" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 3v28M13 11h9M13 17h9M13 23h6" stroke="currentColor" stroke-width="1.5"/></svg></span><span>Mana Ledger <small>MTG ARENA COMPANION</small></span></a>
   <nav aria-label="Main navigation"><a href="#cards" id="nav-cards" aria-current="page">Target deck</a><a href="#priority" id="nav-priority">Priority Tracker</a><a href="#forecast" id="nav-forecast">Resources</a></nav>
   <div class="header-actions">
     <button class="button primary" id="import-deck"><span aria-hidden="true">＋</span> Import deck</button>
@@ -142,7 +142,7 @@
         </section>
       </div>
       <section class="panel forecast" aria-labelledby="forecast-title">
-        <div class="side-heading"><span class="tile amber" aria-hidden="true">◴</span><div><h2 id="forecast-title">Resource forecast</h2><p>Plan your next crafting milestone</p></div></div>
+        <div class="side-heading"><div><h2 id="forecast-title">Resource forecast</h2><p>Plan your next crafting milestone</p></div></div>
         <div class="field"><label for="forecast-mode">FORECAST TARGET</label><select id="forecast-mode"><option value="goal">Custom wildcard goal</option><option value="deck">Tracked deck needs</option></select></div>
         <div class="two" id="goal-fields">
           <div class="field"><label for="goal-count">WILDCARDS</label><input type="number" min="0" max="9999" id="goal-count" inputmode="numeric"></div>
