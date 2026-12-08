@@ -352,8 +352,8 @@ window.addEventListener('scroll', () => {
 header.addEventListener('focusin', revealHeader);
 
 const views = {
-  cards: ['Build your Captain America deck.', 'Your main goal: Captain America, Team Leader. Track your upgrade phases and the cards you own.'],
-  priority: ['Priority Tracker', 'Find your next Captain America craft. Missing cards used in all five phases come first.'],
+  cards: ['Build your Magic: The Gathering deck.', 'Choose a target deck, track the cards you own, and see what you need next.'],
+  priority: ['Priority Tracker', 'Choose your next craft. Filter the queue by upgrade phase or the wildcards you have.'],
   forecast: ['Plan your resources.', 'Enter your wildcards and gold to see what your target deck still needs.']
 };
 function viewFromHash() {

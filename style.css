@@ -40,9 +40,9 @@ a.button { display: inline-flex; align-items: center; justify-content: center; t
 .primary:hover { background: #1c4935; border-color: #1c4935; }
 .secondary { background: #fffdf8; border-color: #deded3; color: #243d32; }
 .secondary:hover { background: #deded3; }
-.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; margin: 28px 0 24px; border: 1px solid var(--border); background: var(--panel); overflow: hidden; border-radius: 6px; }
-.hero-copy { position: relative; padding: clamp(22px, 3vw, 38px); align-self: center; }
-h1 { margin: 10px 0 10px; font: 500 clamp(2rem, 4vw, 3rem)/1.15 Georgia, serif; letter-spacing: -.025em; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: stretch; margin: 20px 0 18px; border: 1px solid var(--border); background: var(--panel); overflow: hidden; border-radius: 6px; }
+.hero-copy { position: relative; padding: 20px 24px; align-self: center; }
+h1 { margin: 10px 0 10px; font: 500 clamp(1.7rem, 3vw, 2.35rem)/1.15 Georgia, serif; letter-spacing: -.025em; }
 .hero p { margin: 0; max-width: 680px; color: #243d32; line-height: 1.6; }
 .deck-view, .resource-view, .resource-inventory { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gap); }
 .resource-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--layout-gap); align-items: start; }
@@ -525,7 +525,7 @@ progress::-moz-progress-bar { transition: inline-size var(--motion-panel) var(--
 .hero-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--link); font-size: .75rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
 .hero-eyebrow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
 .hero-art { margin: 0; min-width: 0; display: grid; grid-template-rows: 1fr auto; background: #e5e9e3; }
-.hero-art > img { width: 100%; height: 100%; min-height: 240px; max-height: 320px; object-fit: cover; object-position: 50% 45%; }
+.hero-art > img { width: 100%; height: 100%; min-height: 148px; max-height: 170px; object-fit: cover; object-position: 50% 45%; }
 .hero-art figcaption { padding: 6px 12px; font-size: .67rem; color: var(--muted); background: var(--raised); }
 .hero-art a { color: inherit; }
 .card-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -539,10 +539,33 @@ progress::-moz-progress-bar { transition: inline-size var(--motion-panel) var(--
 .brand-mark { color: #a86729; }
 .art-credit { flex-basis: 100%; margin: 4px 0 0; font-size: .72rem; }
 @media (max-width: 685px) {
-  .hero-art > img { min-height: 150px; height: 160px; object-position: 50% 40%; }
+  .hero-art > img { min-height: 90px; height: 100px; object-position: 50% 40%; }
   .hero-copy { padding: 22px; }
 }
 @media (max-width: 580px) {
   #card-rows .card-identity { grid-column: 1 / -1; }
   #card-rows .card-identity .card-name { font-size: 1rem; }
+}
+
+/* Keep selection, progress and card actions ahead of reference material. */
+.hero-eyebrow { margin-bottom: 6px; font-size: .68rem; }
+.hero p { font-size: .9rem; }
+.deck-progress { margin: 2px var(--panel-gutter) 0; padding: 16px 0 18px; border-top: 1px solid var(--border); }
+.progress-overview { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.deck-progress h2 { margin-bottom: 5px; font: 650 .8rem/1.4 system-ui, sans-serif; color: var(--muted); letter-spacing: 0; }
+#progress-count { display: block; font-size: 1.2rem; }
+#progress-meta { margin: 3px 0 0; }
+.deck-progress progress { margin: 12px 0 0; height: 8px; }
+.supporting-guide { margin: 0; }
+.supporting-guide #captain-playbook-content { padding: 0 var(--panel-gutter) 16px; }
+@media (max-width: 685px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 100px; }
+  .hero-copy { padding: 16px; }
+  .hero-art > img { min-height: 100%; max-height: none; height: 100%; object-position: 48% 45%; }
+  .hero-art figcaption { display: none; }
+  .hero h1 { font-size: 1.6rem; }
+}
+@media (max-width: 475px) {
+  .progress-overview { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .progress-overview .button { width: 100%; }
 }

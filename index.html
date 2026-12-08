@@ -6,7 +6,7 @@
 <meta name="description" content="Track your Magic: The Gathering Arena deck, wildcards, and crafting goals.">
 <meta name="theme-color" content="#f4f1e8">
 <title>Mana Ledger — Arena deck tracker</title>
-<link rel="stylesheet" href="style.css?v=illustrated-light-20261207">
+<link rel="stylesheet" href="style.css?v=deck-hierarchy-20261207">
 <script defer src="decks.js?v=hero-plan-20261204"></script>
 <script defer src="model.js?v=hero-plan-20261204"></script>
 <script defer src="arena-sources.js"></script>
@@ -15,14 +15,14 @@
 <script defer src="account-sync.js?v=signin-recovery-20261202"></script>
 <script defer src="account-auth.js?v=signin-recovery-20261202"></script>
 <script defer src="supabase-account.js?v=signin-recovery-20261202"></script>
-<script defer src="app.js?v=illustrated-light-20261207"></script>
+<script defer src="app.js?v=deck-hierarchy-20261207"></script>
 </head>
 <body>
 <header class="top" id="site-header"><div class="frame top-inner">
   <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 34" fill="none"><rect x="4" y="3" width="23" height="28" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 3v28M13 11h9M13 17h9M13 23h6" stroke="currentColor" stroke-width="1.5"/></svg></span><span>Mana Ledger <small>MTG ARENA COMPANION</small></span></a>
   <nav aria-label="Main navigation"><a href="#cards" id="nav-cards" aria-current="page">Target deck</a><a href="#priority" id="nav-priority">Priority Tracker</a><a href="#forecast" id="nav-forecast">Resources</a></nav>
   <div class="header-actions">
-    <button class="button primary" id="import-deck"><span aria-hidden="true">＋</span> Import deck</button>
+    <button class="button secondary" id="import-deck"><span aria-hidden="true">＋</span> Import deck</button>
     <a class="button secondary" id="account-link" href="/account" hidden>Account</a>
   </div>
 </div></header>
@@ -38,13 +38,13 @@
   </aside>
   <div id="workspace">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy"><div class="hero-eyebrow"><img src="https://images.ctfassets.net/s5n2t79q9icq/7GZHEuU2nEv9zQ3VsNbYjk/e460f8e871f725bc6fbd3da626116757/S0Es34838HhHery2.png" alt="" width="34" height="34">Your next great deck</div><h1 id="hero-title" tabindex="-1">Build your Captain America deck.</h1>
-    <p id="hero-description">Your main goal: Captain America, Team Leader. Track your upgrade phases and the cards you own.</p></div>
+    <div class="hero-copy"><div class="hero-eyebrow">Your deck-building workspace</div><h1 id="hero-title" tabindex="-1">Build your Magic: The Gathering deck.</h1>
+    <p id="hero-description">Choose a target deck, track the cards you own, and see what you need next.</p></div>
     <figure class="hero-art"><img src="https://images.ctfassets.net/s5n2t79q9icq/2weoK0jjLEiVNnbgXCRFN8/e360e6dd80862160defde1c6da1c67da/BB83kJsb1099IiI_2160x1080.jpg?q=80&amp;w=1200" alt="Marvel heroes charge into battle in official Magic: The Gathering artwork" width="1200" height="378" fetchpriority="high"><figcaption>Magic: The Gathering | Marvel Super Heroes · <a href="https://magic.wizards.com/en/products/marvel/marvel-super-heroes" target="_blank" rel="noopener noreferrer">Official artwork</a> © Marvel / Wizards of the Coast</figcaption></figure>
   </section>
   <section class="deck-view" id="cards" aria-label="Target deck">
     <div class="panel target-panel">
-      <p class="main-goal"><strong>Main goal</strong> · Captain America, Team Leader <button type="button" class="text-button" id="view-main-goal" hidden>Return to main goal</button></p>
+      <p class="main-goal"><strong>Your target deck</strong> <button type="button" class="text-button" id="view-main-goal" hidden>Return to main goal</button></p>
       <div class="deck-head">
         <div class="field picker" id="deck-field">
           <span class="picker-label" id="deck-label">Target deck</span>
@@ -60,35 +60,22 @@
           </button>
           <div class="picker-options" id="phase-options" role="listbox" aria-labelledby="phase-label" hidden></div>
         </div>
-        <a class="button primary" href="#forecast">View resources</a>
+        <a class="button secondary" href="#forecast">View wildcards</a>
       </div>
+      <section class="deck-progress" aria-labelledby="deck-progress-title">
+        <div class="progress-overview">
+          <div><h2 id="deck-progress-title">Deck progress</h2><strong id="progress-count"></strong><p id="progress-meta" class="muted small"></p></div>
+          <button class="button primary" id="paste-status">Update collection</button>
+        </div>
+        <progress id="progress" max="100" value="0" aria-label="Confirmed owned card copies"></progress>
+      </section>
     </div>
-    <details class="panel disclosure" id="phase-overview" data-panel="phases" open>
-      <summary>Compare upgrade phases</summary>
-      <div class="phase-grid" id="phase-grid"></div>
-    </details>
     <div class="panel deck-panel">
       <div class="collection-head"><div><h2>Deck cards</h2><p id="deck-description"></p></div><button class="button secondary" id="copy-list">Copy Arena list</button></div>
-      <details class="deck-summary disclosure" data-panel="deck" open>
-        <summary><span>Deck progress</span><span class="summary-meta" id="progress-count"></span></summary>
-        <div class="progress-area">
-          <progress id="progress" max="100" value="0" aria-label="Confirmed owned card copies"></progress>
-          <div class="progress-meta"><span id="progress-meta"></span><button class="text-button" id="paste-status">Update collection</button></div>
-        </div>
-        <div class="phase-needs" id="phase-needs" hidden>
-          <h3>Wildcards for this phase</h3><p id="phase-wildcards"></p>
-          <p class="muted small" id="phase-note"></p>
-          <button class="text-button" id="paste-phase-one" type="button" hidden>Add missing card names</button>
-        </div>
-      </details>
-      <details class="deck-summary disclosure" id="captain-playbook" data-panel="captain-playbook">
-        <summary>How to play this phase</summary>
-        <div id="captain-playbook-content"></div>
-      </details>
       <div class="filters">
         <div class="tabs" role="group" aria-label="Card status filter">
-          <button type="button" data-filter="all" aria-pressed="true">All cards</button>
           <button type="button" data-filter="needed" aria-pressed="false">Needed</button>
+          <button type="button" data-filter="all" aria-pressed="true">All cards</button>
           <button type="button" data-filter="owned" aria-pressed="false">Owned</button>
           <button type="button" data-filter="unchecked" aria-pressed="false">Unchecked</button>
         </div>
@@ -103,6 +90,19 @@
       <div id="card-rows"></div>
       <div class="pagination" id="pagination"></div>
     </div>
+    <details class="panel disclosure" id="phase-overview" data-panel="phases">
+      <summary>Compare upgrade phases</summary>
+      <div class="phase-grid" id="phase-grid"></div>
+      <div class="phase-needs" id="phase-needs" hidden>
+        <h3>Wildcards for this phase</h3><p id="phase-wildcards"></p>
+        <p class="muted small" id="phase-note"></p>
+        <button class="text-button" id="paste-phase-one" type="button" hidden>Add missing card names</button>
+      </div>
+    </details>
+    <details class="panel disclosure supporting-guide" id="captain-playbook" data-panel="captain-playbook">
+      <summary>How to play this phase</summary>
+      <div id="captain-playbook-content"></div>
+    </details>
   </section>
   <section class="priority-view" id="priority" aria-label="Priority Tracker" hidden>
     <div class="priority-layout">

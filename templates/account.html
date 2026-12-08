@@ -23,14 +23,14 @@
           <button type="submit" class="button primary">Add email</button>
         </form>
         {% endif %}
-        <p>Your cards, wildcard log, and Captain America goal stay saved when you leave or sign out.</p>
+        <p>Your cards, wildcard log, and target decks stay saved when you leave or sign out.</p>
         <form method="post" action="{{ url_for('sign_out') }}">
           <input type="hidden" name="csrf" value="{{ csrf }}">
           <button type="submit" class="button secondary">Sign out</button>
         </form>
       {% else %}
         <h1>{{ 'Create account' if mode == 'register' else 'Sign in' }}</h1>
-        <p>Sign in with your email and password to save your owned cards, wildcard log, and Captain America goal across visits and devices.</p>
+        <p>Sign in with your email and password to save your owned cards, wildcard log, and target decks across visits and devices.</p>
         {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
         <form method="post">
           <input type="hidden" name="csrf" value="{{ csrf }}">
