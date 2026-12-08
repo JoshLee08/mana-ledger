@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Track your Magic: The Gathering Arena deck, wildcards, and crafting goals.">
-<meta name="theme-color" content="#151615">
+<meta name="theme-color" content="#f4f1e8">
 <title>Mana Ledger — Arena deck tracker</title>
-<link rel="stylesheet" href="style.css?v=brass-charcoal-20261207">
+<link rel="stylesheet" href="style.css?v=illustrated-light-20261207">
 <script defer src="decks.js?v=hero-plan-20261204"></script>
 <script defer src="model.js?v=hero-plan-20261204"></script>
 <script defer src="arena-sources.js"></script>
@@ -15,7 +15,7 @@
 <script defer src="account-sync.js?v=signin-recovery-20261202"></script>
 <script defer src="account-auth.js?v=signin-recovery-20261202"></script>
 <script defer src="supabase-account.js?v=signin-recovery-20261202"></script>
-<script defer src="app.js?v=hero-plan-20261204"></script>
+<script defer src="app.js?v=illustrated-light-20261207"></script>
 </head>
 <body>
 <header class="top" id="site-header"><div class="frame top-inner">
@@ -38,8 +38,9 @@
   </aside>
   <div id="workspace">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy"><h1 id="hero-title" tabindex="-1">Build your Captain America deck.</h1>
+    <div class="hero-copy"><div class="hero-eyebrow"><img src="https://images.ctfassets.net/s5n2t79q9icq/7GZHEuU2nEv9zQ3VsNbYjk/e460f8e871f725bc6fbd3da626116757/S0Es34838HhHery2.png" alt="" width="34" height="34">Your next great deck</div><h1 id="hero-title" tabindex="-1">Build your Captain America deck.</h1>
     <p id="hero-description">Your main goal: Captain America, Team Leader. Track your upgrade phases and the cards you own.</p></div>
+    <figure class="hero-art"><img src="https://images.ctfassets.net/s5n2t79q9icq/2weoK0jjLEiVNnbgXCRFN8/e360e6dd80862160defde1c6da1c67da/BB83kJsb1099IiI_2160x1080.jpg?q=80&amp;w=1200" alt="Marvel heroes charge into battle in official Magic: The Gathering artwork" width="1200" height="378" fetchpriority="high"><figcaption>Magic: The Gathering | Marvel Super Heroes · <a href="https://magic.wizards.com/en/products/marvel/marvel-super-heroes" target="_blank" rel="noopener noreferrer">Official artwork</a> © Marvel / Wizards of the Coast</figcaption></figure>
   </section>
   <section class="deck-view" id="cards" aria-label="Target deck">
     <div class="panel target-panel">
@@ -182,7 +183,7 @@
   </details>
   </div>
   <footer><span id="save-status" role="status">Progress is saved in this browser.</span>
-    <button type="button" class="text-button" id="sync-account" hidden>Sync now</button><a href="https://chatgpt.com/share/6b0ec8aa-e8ec-83e8-a856-1ed6565f3117" target="_blank" rel="noopener">Original deck plan</a></footer>
+    <button type="button" class="text-button" id="sync-account" hidden>Sync now</button><a href="https://chatgpt.com/share/6b0ec8aa-e8ec-83e8-a856-1ed6565f3117" target="_blank" rel="noopener">Original deck plan</a><p class="art-credit">Unofficial fan tracker. Magic: The Gathering artwork and card images © Wizards of the Coast; Marvel characters © Marvel. Card images via Scryfall.</p></footer>
 </main>
 <dialog id="dialog"><form id="dialog-form"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="button secondary close-dialog" aria-label="Close dialog">×</button></div><div id="dialog-content"></div><p id="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary close-dialog">Cancel</button><button class="button primary" id="dialog-submit"></button></div></form></dialog>
 <div class="toast" id="toast"><span id="toast-message" role="status"></span><button class="button secondary" id="toast-undo" type="button" hidden>Undo</button></div>

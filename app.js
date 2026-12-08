@@ -899,7 +899,18 @@ function renderCards() {
       mark.setAttribute('aria-label', 'Mark ' + card.name + ' owned');
       actions.append(mark);
     }
-    row.append(title, rarityControl, actions);
+    const identity = element('div', 'card-identity');
+    const thumbnail = element('img', 'card-thumbnail');
+    thumbnail.alt = '';
+    thumbnail.width = 43;
+    thumbnail.height = 60;
+    thumbnail.loading = 'lazy';
+    thumbnail.decoding = 'async';
+    thumbnail.referrerPolicy = 'no-referrer';
+    thumbnail.addEventListener('error', () => { thumbnail.hidden = true; });
+    thumbnail.src = priorityCardImages[card.key] || 'https://api.scryfall.com/cards/named?' + new URLSearchParams({exact: card.name, format: 'image', version: 'small'});
+    identity.append(thumbnail, title);
+    row.append(identity, rarityControl, actions);
     rows.append(row);
   });
   const controls = element('div');
